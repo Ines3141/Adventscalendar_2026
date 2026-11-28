@@ -5,7 +5,7 @@
 const EDITOR_MODE = false;
 /** Original, synthesized sound effects. All sound requires an explicit opt-in. */
 let context;
-let musicEnabled = localStorage.getItem('winter-music') === 'on';
+let musicEnabled = localStorage.getItem('winter-music') !== 'off';
 let audioSettingsOpen = false;
 let enabled = localStorage.getItem('winter-sound') !== 'off';
 function soundEnabled() { return enabled; }
@@ -97,6 +97,72 @@ let name = localStorage.getItem('winter-player-name') || '';
 let welcomed = localStorage.getItem('winter-new-welcome') === 'yes';
 let active = 0;
 let riddleOpen = false;
+let storyStep = 0;
+let puzzleOnly = false;
+let dialogue = null;
+let storyTimer = null;
+let storyPaused = false;
+let storyGeneration = 0;
+function stopDialogue() {
+    storyGeneration++;
+    clearTimeout(storyTimer);
+    if (dialogue) { dialogue.pause(); dialogue = null; }
+}
+function storyContent() {
+    const chapter = window.LUMI_STORIES?.[active];
+    const story = chapter?.[lang];
+    const t = tr[lang];
+    if (!story) return `${elf()}<h2>${esc(t.story)}</h2><p>${esc(t.storyText)}</p>`;
+    const de = lang === 'de';
+    return `${chapter.image ? `<img class="story-illustration" src="${base}${esc(chapter.image)}" alt="Lumi" />` : ''}<h2>${esc(story.title)}</h2><div class="story-controls"><button id="story-pause">${de ? 'Pause' : 'Pause'}</button><button id="story-restart">↻ ${de ? 'Von vorne' : 'Replay'}</button></div><div id="story-transcript" role="log" aria-live="polite"></div>`;
+}
+function runStory() {
+    const transcript = document.querySelector('#story-transcript');
+    const steps = window.LUMI_STORIES?.[active]?.[lang]?.steps;
+    if (!transcript || !steps) return;
+    const generation = storyGeneration;
+    const de = lang === 'de';
+    const playerName = name.trim() || (localStorage.getItem('winter-player-name') || '').trim() || tr[lang].noName;
+    const valid = () => generation === storyGeneration && transcript.isConnected;
+    const pause = document.querySelector('#story-pause');
+    const open = document.querySelector('#open-riddle');
+    storyPaused = false;
+    storyStep = 0;
+    const schedule = (ms) => { clearTimeout(storyTimer); if (!storyPaused && valid()) storyTimer = setTimeout(next, ms); };
+    function next() {
+        if (!valid() || storyPaused) return;
+        if (storyStep >= steps.length) { pause.disabled = true; open.textContent = tr[lang].open + ' ✧'; open.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+        const step = steps[storyStep++];
+        const line = document.createElement('div');
+        const speaker = step.speaker || (step.audio ? 'lumi' : 'narrator');
+        line.className = 'story-entry story-' + speaker;
+        if (speaker !== 'narrator') { const label = document.createElement('small'); label.textContent = speaker === 'lumi' ? 'Lumi' : (name || tr[lang].noName); line.append(label); }
+        const text = document.createElement('p'); text.textContent = step.text.replaceAll('{name}', name || tr[lang].noName); line.append(text); transcript.append(line);
+        requestAnimationFrame(() => {
+            line.scrollIntoView({
+                block: 'end',
+                behavior: 'smooth'
+            });
+        }); 
+        const reading = Math.max(1000, text.textContent.split(/\s+/).length * 160 + 350);
+        if (!step.audio || !soundEnabled()) { schedule(reading); return; }
+        backgroundMusic.pause();
+        const audio = new Audio(base + 'audio/story/' + step.audio); dialogue = audio;
+        let finished = false;
+        const done = () => { if (finished || !valid() || dialogue !== audio) return; finished = true; clearTimeout(storyTimer); audio.pause(); dialogue = null; startBackgroundMusic(); schedule(100); };
+        audio.addEventListener('ended', done, { once: true }); audio.addEventListener('error', done, { once: true });
+        audio.play().catch(() => { if (!valid() || dialogue !== audio) return; dialogue = null; startBackgroundMusic(); schedule(reading); });
+        storyTimer = setTimeout(done, 30000);
+    }
+    pause.addEventListener('click', () => {
+        storyPaused = !storyPaused; pause.textContent = storyPaused ? (de ? 'Fortsetzen' : 'Resume') : 'Pause';
+        clearTimeout(storyTimer);
+        if (storyPaused) { if (dialogue) dialogue.pause(); }
+        else if (dialogue) { const audio = dialogue; audio.play().catch(() => { if (dialogue === audio) { dialogue = null; startBackgroundMusic(); schedule(1500); } }); storyTimer = setTimeout(() => { if (dialogue === audio) { audio.pause(); dialogue = null; startBackgroundMusic(); schedule(1200); } }, 30000); }
+        else schedule(1200);
+    });
+    schedule(500);
+}
 let cinematic = false;
 let peeking = false;
 let sent = new Set(JSON.parse(localStorage.getItem('winter-sent-days') || '[]'));
@@ -160,12 +226,12 @@ function calendar() {
 const RIDDLE_TEXT = {
     1: {
         en: [
-            'Lumi’s Word Labyrinth',
-            'Oh no! Lumi has knocked over the word shaker, and now these words are missing:\n\nTREE · EVENT · TRAVEL · KIND · GIFT · FAIR · SAND · CANDY · TEAR\n\nCan you help her find them?\n\nColour in the squares containing the words using any colour you like.\n\nSuddenly, a labyrinth appears! Find the shortest path through it to discover the final missing word.\n\nWhat is it? Send your answer to Lumi!'
+            'The Lost Words',
+            'Can you find all the words scattered in the snow?\n\nTREE · EVENT · TRAVEL · KIND · GIFT · FAIR · SAND · CANDY · TEAR\n\nColour in the squares containing the hidden words using any colour you like.\n\nSuddenly, a labyrinth appears! Find the shortest path through it to discover the final missing word.\n\nWhat is the missing word? Send your answer to Ines and collect stars for Lumi’s adventure!'
         ],
         de: [
-            'Lumis Wörterlabyrinth',
-            'Oh nein! Lumi hat den Wörterstreuer umgeschüttet! Nun sind diese Wörter verschwunden:\n\nBAUM · UMZUG · WUNSCH · LIED · MOND · LIEB · JAHR · STERN · LAUB\n\nKannst du Lumi helfen, sie wiederzufinden?\n\nMale die Kästchen mit den gefundenen Wörtern in einer Farbe deiner Wahl aus.\n\nPlötzlich erscheint ein Labyrinth! Finde den kürzesten Weg hindurch und entdecke das letzte vermisste Wort.\n\nWelches ist es? Schicke deine Lösung an Lumi!'
+            'Die verlorenen Wörter',
+            'Kannst du alle Wörter wiederfinden, die im Schnee verstreut liegen?\n\nBAUM · UMZUG · WUNSCH · LIED · MOND · LIEB · JAHR · STERN · LAUB\n\nMale die Kästchen mit den gefundenen Wörtern in einer Farbe deiner Wahl aus.\n\nPlötzlich erscheint ein Labyrinth! Finde den kürzesten Weg hindurch und entdecke das letzte vermisste Wort.\n\nWelches Wort wird gesucht? Schicke deine Lösung an Ines und sammle Sterne für Lumis Abenteuer!'
         ]
     },
     2: {
@@ -191,7 +257,7 @@ const backgroundMusic = new Audio(`${base}audio/intro-clarinet.mp3`);
 backgroundMusic.loop = true;
 backgroundMusic.volume = .10;
 function syncBackgroundMusic() {
-    if (cinematic || !musicEnabled) {
+    if (cinematic || riddleOpen || dialogue || !musicEnabled) {
         backgroundMusic.pause();
         return;
     }
@@ -200,16 +266,24 @@ function syncBackgroundMusic() {
         return;
 }
 function startBackgroundMusic() {
-    if (!cinematic && musicEnabled && backgroundMusic.paused)
+    if (!cinematic && !riddleOpen && !dialogue && musicEnabled && backgroundMusic.paused)
         void backgroundMusic.play().catch(() => { });
 }
 function modal() {
     if (!active)
-        return ''; const t = tr[lang]; const pad = String(active).padStart(2, '0'); return `<div class="modal-backdrop ${riddleOpen ? 'riddle-view' : 'story-view'}" id="modal-backdrop"><section class="modal-card" role="dialog" aria-modal="true" aria-label="${t.door} ${active}"><button class="close" id="close-modal" aria-label="${t.close}">×</button>${riddleOpen ? `<div class="paper-tools"><button id="back-to-story" type="button">← ${lang === 'de' ? 'Zu Lumis Geschichte' : 'Back to Lumi'}</button><span>✦ ${t.day} ${pad} ✦</span><button id="print">🖨 ${t.print}</button></div><p class="rotate-hint">↻ ${lang === 'de' ? 'Drehe dein Handy ins Querformat, um das Rätsel größer zu sehen.' : 'Turn your phone sideways for a larger puzzle.'}</p><div class="riddle-sheet" id="a4-paper"><div class="riddle-sheet-header"><span class="riddle-day">✦ ${t.day} ${pad} ✦</span><h2>${esc(riddleCopy(active)[0])}</h2><p>${esc(riddleCopy(active)[1])}</p></div><div class="riddle-sheet-art"><img id="riddle-image" alt="${t.day} ${active}" src="${base}riddles/day-${pad}-${lang}.png" /><div class="a4-placeholder" id="a4-placeholder"><span>${t.riddle}</span></div></div></div><p class="modal-hint">${t.hint}</p>` : `<div class="door-modal-heading"><span class="eyebrow">✦ ${t.door} ${pad} ✦</span>${elf()}<h2>${esc(t.story)}</h2><p>${esc(t.storyText)}</p></div><button class="gold-button open-riddle" id="open-riddle">${t.open} ✧</button><button class="story-back" id="back-to-calendar">← ${t.back}</button><label class="send-row"><input id="send" type="checkbox" ${sent.has(active) ? 'checked' : ''}/><span>${t.send}</span></label><div class="send-celebration ${sent.has(active) ? 'show' : ''}" id="send-celebration"><span class="sparkles">✧ ✦ ✧</span><strong>${t.sent}</strong><small>${t.sentNote}</small></div>`}</section></div>`;
+        return ''; const t = tr[lang]; const pad = String(active).padStart(2, '0'); return `<div class="modal-backdrop ${riddleOpen ? 'riddle-view' + (puzzleOnly ? ' puzzle-only' : '') : 'story-view'}" id="modal-backdrop"><section class="modal-card" role="dialog" aria-modal="true" aria-label="${t.door} ${active}"><button class="close" id="close-modal" aria-label="${t.close}">×</button>${riddleOpen ? `<div class="paper-tools"><button id="back-to-story" type="button">← ${lang === 'de' ? 'Zu Lumis Geschichte' : 'Back to Lumi'}</button><span>✦ ${t.day} ${pad} ✦</span><button class="mobile-instructions-button" id="show-instructions">${lang === 'de' ? 'Anleitung' : 'Instructions'}</button><button id="print">🖨 ${t.print}</button></div><p class="rotate-hint">↻ ${lang === 'de' ? 'Drehe dein Handy ins Querformat, um das Rätsel größer zu sehen.' : 'Turn your phone sideways for a larger puzzle.'}</p><div class="riddle-sheet" id="a4-paper"><div class="riddle-sheet-header"><span class="riddle-day">✦ ${t.day} ${pad} ✦</span><h2>${esc(riddleCopy(active)[0])}</h2><p>${esc(riddleCopy(active)[1])}</p></div><button class="mobile-puzzle-button" id="show-puzzle">${lang === 'de' ? 'Rätsel groß öffnen' : 'Open full-size puzzle'} ↗</button><div class="riddle-sheet-art"><img id="riddle-image" alt="${t.day} ${active}" src="${base}riddles/day-${pad}-${lang}.png" /><div class="a4-placeholder" id="a4-placeholder"><span>${t.riddle}</span></div></div></div><p class="modal-hint">${t.hint}</p>` : `<div class="door-modal-heading"><span class="eyebrow">✦ ${t.door} ${pad} ✦</span>${storyContent()}</div><button class="gold-button open-riddle" id="open-riddle">${window.LUMI_STORIES?.[active] && storyStep < window.LUMI_STORIES[active][lang].steps.length - 1 ? (lang === 'de' ? 'Geschichte überspringen · Zum Rätsel' : 'Skip story · Open puzzle') : t.open} ✧</button><button class="story-back" id="back-to-calendar">← ${t.back}</button><label class="send-row"><input id="send" type="checkbox" ${sent.has(active) ? 'checked' : ''}/><span>${lang === 'de' ? 'Rätsel gelöst und Lösung abgeschickt' : 'Puzzle solved and answer sent'}</span></label><div class="send-celebration ${sent.has(active) ? 'show' : ''}" id="send-celebration"><span class="sparkles">✧ ✦ ✧</span><strong>${t.sent}</strong><small>${t.sentNote}</small></div>`}</section></div>`;
 }
-function render() { document.documentElement.lang = lang; document.body.classList.toggle('modal-open', !!active); root.innerHTML = (cinematic ? film() : !welcomed ? welcome() : calendar()) + modal(); syncBackgroundMusic(); bind(); }
+function render() { stopDialogue(); document.documentElement.lang = lang; document.body.classList.toggle('modal-open', !!active); root.innerHTML = (cinematic ? film() : !welcomed ? welcome() : calendar()) + modal(); syncBackgroundMusic(); bind(); runStory(); }
 function bind() {
-    document.querySelector('#peek-calendar')?.addEventListener('click', () => { peeking = true; welcomed = true; cinematic = false; render(); startBackgroundMusic(); });
+    document.querySelector('#peek-calendar')?.addEventListener('click', () => {
+        name = (document.querySelector('#name-input')?.value || name).trim();
+        if (name) localStorage.setItem('winter-player-name', name);
+        peeking = true;
+        welcomed = true;
+        cinematic = false;
+        render();
+        startBackgroundMusic();
+    });
     document.querySelector('#back-to-countdown')?.addEventListener('click', () => { peeking = false; welcomed = false; cinematic = false; render(); });
     document.querySelector('#toggle-leaderboard')?.addEventListener('click', () => { leaderboardOpen = !leaderboardOpen; render(); });
     document.querySelector('#share-countdown')?.addEventListener('click', async () => {
@@ -241,7 +315,10 @@ function bind() {
     });
     document.querySelector('#effects-toggle')?.addEventListener('change', () => toggleSound());
     document.querySelector('#language')?.addEventListener('click', () => { lang = lang === 'en' ? 'de' : 'en'; localStorage.setItem('winter-lang', lang); render(); });
-    document.querySelector('#name-input')?.addEventListener('input', e => { name = e.target.value.slice(0, 28); });
+    document.querySelector('#name-input')?.addEventListener('input', e => {
+        name = e.target.value.slice(0, 28);
+        localStorage.setItem('winter-player-name', name.trim());
+    });
     const finish = () => { backgroundMusic.pause(); name = name.trim(); localStorage.setItem('winter-player-name', name); welcomed = true; peeking = false; localStorage.setItem('winter-new-welcome', 'yes'); cinematic = true; playSound('magic'); render(); };
     document.querySelector('#begin')?.addEventListener('click', finish);
     document.querySelector('#name-input')?.addEventListener('focus', startBackgroundMusic);
@@ -269,15 +346,15 @@ function bind() {
         // Shorter reveal: creak, a brief beat, then the choir.
         window.setTimeout(() => playSound('choir'), 1050);
         // Show Lumi's task page first. Never open the A4 riddle automatically.
-        window.setTimeout(() => { active = d; riddleOpen = false; render(); }, 1550);
+        window.setTimeout(() => { active = d; storyStep = 0; puzzleOnly = false; riddleOpen = false; render(); }, 1550);
     }));
     const close = () => {
         if (riddleOpen) {
-            riddleOpen = false;
+            riddleOpen = false; puzzleOnly = false;
         }
         else {
             active = 0;
-        } render();
+        } render(); startBackgroundMusic();
     };
     document.querySelector('#close-modal')?.addEventListener('click', close);
     document.querySelector('#modal-backdrop')?.addEventListener('click', e => {
@@ -287,9 +364,12 @@ function bind() {
             render();
         }
     });
-    document.querySelector('#open-riddle')?.addEventListener('click', () => { riddleOpen = true; render(); });
-    document.querySelector('#back-to-story')?.addEventListener('click', () => { riddleOpen = false; render(); });
-    document.querySelector('#back-to-calendar')?.addEventListener('click', () => { active = 0; riddleOpen = false; render(); });
+    document.querySelector('#open-riddle')?.addEventListener('click', () => { puzzleOnly = false; riddleOpen = true; render(); });
+    document.querySelector('#show-puzzle')?.addEventListener('click', () => { puzzleOnly = true; render(); });
+    document.querySelector('#show-instructions')?.addEventListener('click', () => { puzzleOnly = false; render(); });
+    document.querySelector('#story-restart')?.addEventListener('click', () => { storyStep = 0; render(); startBackgroundMusic(); });
+    document.querySelector('#back-to-story')?.addEventListener('click', () => { riddleOpen = false; puzzleOnly = false; render(); startBackgroundMusic(); });
+    document.querySelector('#back-to-calendar')?.addEventListener('click', () => { active = 0; riddleOpen = false; puzzleOnly = false; render(); startBackgroundMusic(); });
     document.querySelector('#send')?.addEventListener('change', e => {
         if (e.target.checked)
             sent.add(active);
@@ -310,15 +390,16 @@ function bind() {
         }
     }
     document.querySelector('#print')?.addEventListener('click', () => window.print());
-    document.addEventListener('keydown', onEscape, { once: true });
+
 }
 function onEscape(e) {
     if (e.key === 'Escape' && active) {
         active = 0;
-        riddleOpen = false;
-        render();
+        riddleOpen = false; puzzleOnly = false;
+        render(); startBackgroundMusic();
     }
 }
+document.addEventListener('keydown', onEscape);
 document.addEventListener('click', startBackgroundMusic);
 render();
 void loadLeaderboard();

@@ -1893,3 +1893,260 @@ button {
         width: 100%;
     }
 }
+
+/* Story chapters and separate mobile puzzle view */
+.story-illustration {
+    display: block;
+    width: min(100%,560px);
+    max-height: 34vh;
+    object-fit: contain;
+    margin: 8px auto;
+    border-radius: 12px;
+}
+
+.story-line {
+    animation: lumiStoryReveal .65s ease both;
+    min-height: 3em;
+    white-space: pre-line;
+}
+
+@keyframes lumiStoryReveal {
+    from {
+        opacity: 0;
+        transform: translateY(5px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+.story-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+    .story-controls button, .mobile-puzzle-button, .mobile-instructions-button {
+        padding: 8px 12px;
+        border: 1px solid #c9b47e;
+        border-radius: 8px;
+        background: #fff9e9;
+        color: #173b30;
+        cursor: pointer;
+    }
+
+.mobile-puzzle-button, .mobile-instructions-button {
+    display: none;
+}
+
+@media screen and (max-width:700px), screen and (max-height:600px) and (orientation:landscape) {
+    .riddle-view .modal-card {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        overflow: auto;
+        background: #102e26;
+        padding: 8px;
+        gap: 6px;
+    }
+
+    .riddle-view .paper-tools {
+        flex-wrap: wrap;
+        margin-right: 42px;
+        flex: 0 0 auto;
+    }
+
+    .riddle-view .riddle-sheet {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
+        width: 100%;
+    }
+
+    .riddle-view .riddle-sheet-header {
+        max-height: none;
+        overflow: visible;
+        flex: 0 0 auto;
+    }
+
+    .riddle-view:not(.puzzle-only) .riddle-sheet-art {
+        display: none;
+    }
+
+    .riddle-view:not(.puzzle-only) .mobile-puzzle-button {
+        display: block;
+        margin: 10px auto;
+    }
+
+    .riddle-view.puzzle-only .mobile-instructions-button {
+        display: inline-block;
+    }
+
+    .riddle-view.puzzle-only .riddle-sheet-header, .riddle-view.puzzle-only .modal-hint {
+        display: none;
+    }
+
+    .riddle-view.puzzle-only .riddle-sheet-art {
+        display: flex;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .riddle-view.puzzle-only #riddle-image {
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        object-fit: contain;
+    }
+
+    .riddle-view .close {
+        position: fixed;
+        right: 8px;
+        top: 8px;
+    }
+}
+
+@media print {
+    .mobile-puzzle-button, .mobile-instructions-button {
+        display: none !important;
+    }
+
+    .riddle-sheet-header {
+        display: block !important;
+    }
+
+    .riddle-sheet-art {
+        display: flex !important;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .story-line {
+        animation: none;
+    }
+}
+/* Continuous storybook */
+.story-view .modal-card:has(#story-transcript) {
+    background: #173b30;
+    color: #fff4de;
+}
+
+    .story-view .modal-card:has(#story-transcript) .eyebrow, .story-view .modal-card:has(#story-transcript) h2 {
+        color: #efd39a;
+    }
+
+#story-transcript {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 12px 4px 24px;
+}
+
+.story-entry {
+    animation: lumiStoryReveal .65s ease both;
+    max-width: 100%;
+}
+
+    .story-entry p {
+        margin: 0 !important;
+        max-width: none !important;
+        overflow-wrap: anywhere;
+    }
+
+    .story-entry small {
+        display: block;
+        margin-bottom: 5px;
+        color: #efd39a;
+        font-weight: bold;
+    }
+
+.story-lumi, .story-guest {
+    width: fit-content;
+    max-width: 85%;
+    text-align: left;
+}
+
+.story-lumi {
+    align-self: flex-start;
+}
+
+    .story-lumi p {
+        background: #f8efd9;
+        color: #234b39;
+        padding: 14px 18px;
+        border-radius: 18px 18px 18px 3px;
+    }
+
+.story-guest {
+    align-self: flex-end;
+    text-align: right;
+}
+
+    .story-guest p {
+        background: #e4d4c1;
+        color: #54453a;
+        padding: 22px 24px;
+        clip-path: polygon(0 12%,12% 16%,20% 0,35% 12%,49% 2%,62% 13%,79% 0,85% 15%,100% 10%,94% 35%,100% 50%,94% 65%,100% 90%,85% 85%,78% 100%,64% 88%,48% 98%,35% 88%,20% 100%,12% 85%,0 90%,6% 65%,0 50%,6% 35%);
+    }
+
+.story-view .modal-card:has(#story-transcript) .story-back, .story-view .modal-card:has(#story-transcript) .send-row {
+    color: #fff4de;
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .story-entry {
+        animation: none;
+    }
+}
+
+/* Faster story animation and improved speech bubbles */
+
+.story-entry {
+    animation-duration: .25s;
+    min-width: 0;
+}
+
+    .story-entry p {
+        box-sizing: border-box;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: normal;
+        line-height: 1.6;
+    }
+
+.story-lumi p {
+    padding: 14px 18px;
+}
+
+.story-guest p {
+    position: relative;
+    isolation: isolate;
+    clip-path: none;
+    background: transparent;
+    padding: 24px 28px;
+    min-width: 130px;
+}
+
+    .story-guest p::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: #e4d4c1;
+        clip-path: polygon( 0 10%, 12% 14%, 20% 0, 35% 10%, 49% 2%, 62% 10%, 79% 0, 85% 12%, 100% 8%, 95% 35%, 100% 50%, 95% 65%, 100% 92%, 85% 88%, 78% 100%, 64% 90%, 48% 98%, 35% 90%, 20% 100%, 12% 88%, 0 92%, 5% 65%, 0 50%, 5% 35% );
+    }
