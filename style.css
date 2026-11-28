@@ -1821,3 +1821,75 @@ button {
             object-fit: contain !important
         }
 }
+
+/* Independent audio settings */
+.audio-settings {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.welcome-panel .audio-settings {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 8px;
+}
+
+.audio-settings-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 20;
+    width: min(260px, 85vw);
+    padding: 14px;
+    border: 1px solid #cbb88e;
+    border-radius: 14px;
+    background: #fff9ed;
+    color: #203c38;
+    box-shadow: 0 8px 24px #0005;
+    text-align: left;
+}
+
+    .audio-settings-panel[hidden] {
+        display: none !important;
+    }
+
+    .audio-settings-panel strong {
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .audio-settings-panel label, .welcome-panel .audio-settings-panel label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 8px 0;
+        font: 14px/1.4 system-ui,sans-serif;
+        color: #203c38;
+        cursor: pointer;
+    }
+
+    .audio-settings-panel input[type=checkbox], .welcome-panel .audio-settings-panel input[type=checkbox] {
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        padding: 0;
+        flex: 0 0 20px;
+        accent-color: #28543e;
+    }
+
+.welcome-panel .audio-settings-panel {
+    right: 0;
+    top: auto;
+    bottom: calc(100% + 8px);
+}
+
+@media screen and (max-width:700px) {
+    .top-actions .audio-settings-panel {
+        left: 0;
+        right: auto;
+    }
+
+    .top-actions .audio-settings .sound-toggle {
+        width: 100%;
+    }
+}

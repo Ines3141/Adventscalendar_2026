@@ -5,6 +5,8 @@
 const EDITOR_MODE = false;
 /** Original, synthesized sound effects. All sound requires an explicit opt-in. */
 let context;
+let musicEnabled = localStorage.getItem('winter-music') === 'on';
+let audioSettingsOpen = false;
 let enabled = localStorage.getItem('winter-sound') !== 'off';
 function soundEnabled() { return enabled; }
 function toggleSound() {
@@ -139,8 +141,11 @@ window.lumiEditor = function (enabled = true) {
 };
 function elf(size = 'small') { return `<img class="elf elf-${size}" src="${base}lumi-illustrated.png" alt="Lumi, the winter elf" />`; }
 function snow() { return `<div class="floating-snow" aria-hidden="true">${Array.from({ length: 22 }, (_, i) => `<i style="--i:${i};--x:${(i * 37) % 100}%;--d:${(i * 7) % 15}s;--t:${12 + (i % 8) * 2}s">${i % 3 === 0 ? '❄' : '✧'}</i>`).join('')}</div>`; }
-function soundButton() { return `<button id="sound-toggle" class="sound-toggle" aria-label="Toggle sounds" aria-pressed="${soundEnabled()}">${soundEnabled() ? '🔊' : '🔇'}</button>`; }
-function welcome() { const t = tr[lang]; return `<main class="welcome-page">${snow()}<div class="snow-fall" aria-hidden="true">✧ ❄ ✦ ❄ ✧</div><div class="welcome-panel"><div class="brand">✦ ${esc(t.title)} ✦</div>${elf('big')}<h1>${t.hello}</h1><p>${t.welcome}</p><label for="name-input">${t.enter}</label><input id="name-input" maxlength="28" autocomplete="nickname" placeholder="${t.placeholder}" value="${esc(name)}" /><small>${t.nameNote}</small>${countdown()}<div class="welcome-actions"><button id="begin" class="gold-button">${t.begin} ✨</button><button id="peek-calendar" class="text-button">${lang === 'de' ? 'Möchtest du schon mal lunsen? 👀' : 'Want a little sneak peek? 👀'}</button></div><button id="language" class="language-button">${t.language}</button>${soundButton()}<audio id="intro-music" loop preload="none" src="${base}audio/intro-clarinet.mp3"></audio></div></main>`; }
+function soundButton() {
+    const de = lang === 'de';
+    return `<div class="audio-settings"><button type="button" id="audio-settings-toggle" class="sound-toggle" aria-label="${de ? 'Toneinstellungen' : 'Audio settings'}" aria-expanded="${audioSettingsOpen}" aria-controls="audio-settings-panel">⚙️</button><div id="audio-settings-panel" class="audio-settings-panel" ${audioSettingsOpen ? '' : 'hidden'}><strong>${de ? 'Toneinstellungen' : 'Audio settings'}</strong><label><input type="checkbox" id="music-toggle" ${musicEnabled ? 'checked' : ''}><span>${de ? 'Hintergrundmusik (Klarinette)' : 'Background music (clarinet)'}</span></label><label><input type="checkbox" id="effects-toggle" ${soundEnabled() ? 'checked' : ''}><span>${de ? 'Soundeffekte' : 'Sound effects'}</span></label></div></div>`;
+}
+function welcome() { const t = tr[lang]; return `<main class="welcome-page">${snow()}<div class="snow-fall" aria-hidden="true">✧ ❄ ✦ ❄ ✧</div><div class="welcome-panel"><div class="brand">✦ ${esc(t.title)} ✦</div>${elf('big')}<h1>${t.hello}</h1><p>${t.welcome}</p><label for="name-input">${t.enter}</label><input id="name-input" maxlength="28" autocomplete="nickname" placeholder="${t.placeholder}" value="${esc(name)}" /><small>${t.nameNote}</small>${countdown()}<div class="welcome-actions"><button id="begin" class="gold-button">${t.begin} ✨</button><button id="peek-calendar" class="text-button">${lang === 'de' ? 'Möchtest du schon mal lunsen? 👀' : 'Want a little sneak peek? 👀'}</button></div><button id="language" class="language-button">${t.language}</button>${soundButton()}</div></main>`; }
 function film() { const t = tr[lang]; const person = esc(name || t.noName); return `<main class="film-page"><section class="film-panel"><video id="lumi-film" controls playsinline autoplay preload="auto" aria-label="${t.filmTitle}"><source src="${base}cinematics/lumi-${lang}.mp4" type="video/mp4" /></video><button id="finish-film" class="film-skip-button">${t.skipFilm}</button></section></main>`; }
 function calendar() {
     const t = tr[lang]; return `<main class="calendar-page">${snow()}<header class="topbar"><div class="brand">✦ ${esc(t.title)} ✦</div><div class="top-actions">${soundButton()}<button id="language">${t.language}</button><button id="replay-film">${t.replayFilm}</button><button id="replay">${t.replay}</button></div></header><section class="calendar-heading">${elf()}<div><p class="eyebrow">✧ ${esc(name || t.noName)} ✧</p><h1>${t.calendar}</h1><p>${t.doors}</p></div></section>${peeking ? `<div class="peek-banner">${lang === 'de' ? 'Psst … nur mal lunsen! Die Türchen öffnen sich im Dezember.' : 'Psst … just a sneak peek! The doors open in December.'} <button id="back-to-countdown">${lang === 'de' ? 'Zurück zum Countdown' : 'Back to countdown'}</button></div>` : ''}${leaderboard()}<div class="doors">${Array.from({ length: 24 }, (_, i) => { const d = i + 1, enabled = available(d); return `<button class="door ${enabled ? '' : 'locked'} ${sent.has(d) ? 'sent' : ''}" data-day="${d}" ${enabled ? '' : 'disabled'} aria-label="${t.door} ${d}"><span class="door-face"><span class="door-ornament">✦</span><strong>${d}</strong><span class="door-bottom">${sent.has(d) ? '♥' : enabled ? '✧' : '❄'}</span><span class="door-knob"></span></span></button>`; }).join('')}</div>
@@ -177,7 +182,7 @@ const backgroundMusic = new Audio(`${base}audio/intro-clarinet.mp3`);
 backgroundMusic.loop = true;
 backgroundMusic.volume = .10;
 function syncBackgroundMusic() {
-    if (cinematic || !soundEnabled()) {
+    if (cinematic || !musicEnabled) {
         backgroundMusic.pause();
         return;
     }
@@ -186,7 +191,7 @@ function syncBackgroundMusic() {
         return;
 }
 function startBackgroundMusic() {
-    if (!cinematic && soundEnabled())
+    if (!cinematic && musicEnabled && backgroundMusic.paused)
         void backgroundMusic.play().catch(() => { });
 }
 function modal() {
@@ -212,17 +217,20 @@ function bind() {
                 return;
             }
         }
-            catch { /* user cancelled or clipboard unavailable */ } window.prompt(de ? 'Einladung kopieren:' : 'Copy invitation:', text);
+        catch { /* user cancelled or clipboard unavailable */ } window.prompt(de ? 'Einladung kopieren:' : 'Copy invitation:', text);
     });
-    document.querySelector('#sound-toggle')?.addEventListener('click', () => {
-        const on = toggleSound(); const btn = document.querySelector('#sound-toggle'); if (btn) {
-            btn.textContent = on ? '🔊' : '🔇';
-            btn.setAttribute('aria-pressed', String(on));
-        } if (on)
-            startBackgroundMusic();
-        else
-            backgroundMusic.pause();
+    document.querySelector('#audio-settings-toggle')?.addEventListener('click', () => {
+        audioSettingsOpen = !audioSettingsOpen;
+        document.querySelector('#audio-settings-toggle').setAttribute('aria-expanded', String(audioSettingsOpen));
+        document.querySelector('#audio-settings-panel').hidden = !audioSettingsOpen;
     });
+    document.querySelector('#music-toggle')?.addEventListener('change', e => {
+        musicEnabled = e.target.checked;
+        localStorage.setItem('winter-music', musicEnabled ? 'on' : 'off');
+        if (musicEnabled) startBackgroundMusic();
+        else backgroundMusic.pause();
+    });
+    document.querySelector('#effects-toggle')?.addEventListener('change', () => toggleSound());
     document.querySelector('#language')?.addEventListener('click', () => { lang = lang === 'en' ? 'de' : 'en'; localStorage.setItem('winter-lang', lang); render(); });
     document.querySelector('#name-input')?.addEventListener('input', e => { name = e.target.value.slice(0, 28); });
     const finish = () => { backgroundMusic.pause(); name = name.trim(); localStorage.setItem('winter-player-name', name); welcomed = true; peeking = false; localStorage.setItem('winter-new-welcome', 'yes'); cinematic = true; playSound('magic'); render(); };
@@ -302,5 +310,6 @@ function onEscape(e) {
         render();
     }
 }
+document.addEventListener('click', startBackgroundMusic);
 render();
 void loadLeaderboard();
