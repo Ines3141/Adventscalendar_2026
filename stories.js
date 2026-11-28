@@ -29,7 +29,7 @@ window.LUMI_STORIES = {
     },
 };
 window.LUMI_STORIES[2] = {
-    image: 'images/story/day-02.jpg',
+    image: 'images/story/day-02.png',
     de: {
         title: 'Eine frostige Idee',
         steps: [
