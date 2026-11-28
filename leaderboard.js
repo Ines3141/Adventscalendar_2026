@@ -2,7 +2,7 @@
 // Example: { name: "Anna", stars: 12 },
 // Use 0 to 24 stars. Highest scores are displayed first automatically.
 window.LUMI_LEADERBOARD = [
-  { name: "Me :)", stars: 0 }
+  { name: "Me :)", stars: 0 },
   { name: "Estelle", stars: 0 },
   { name: "Sonja", stars: 0 },
   { name: "Marte", stars: 0 },
