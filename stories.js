@@ -33,13 +33,13 @@ window.LUMI_STORIES[2] = {
     de: {
         title: 'Eine frostige Idee',
         steps: [
-            { text: 'Nachdem alle verlorenen Wörter wiedergefunden waren, sprach {name}.' },
-            { speaker: 'guest', text: 'Ich möchte dir helfen, die drei verlorenen Sterne zu finden, Lumi!', audio: 'day-02-de-01.m4a' },
-            { text: 'Lumi war begeistert! Gemeinsam beschlossen sie, am nächsten Morgen aufzubrechen.' },
-            { text: 'Doch plötzlich fing es an, heftig zu schneien. Der Wind wurde immer stärker und dicke Schneeflocken landeten auf Lumis Winterkleid.' },
+            { text: 'Nachdem alle verlorenen W\u00f6rter wiedergefunden waren, sprach {name}.' },
+            { speaker: 'guest', text: 'Ich m\u00f6chte dir helfen, die drei verlorenen Sterne zu finden, Lumi!', audio: 'day-02-de-01.m4a' },
+            { text: 'Lumi war begeistert! Gemeinsam beschlossen sie, am n\u00e4chsten Morgen aufzubrechen.' },
+            { text: 'Doch pl\u00f6tzlich fing es an, heftig zu schneien. Der Wind wurde immer st\u00e4rker und dicke Schneeflocken landeten auf Lumis Winterkleid.' },
             { text: 'Besorgt blickte Lumi zum Himmel.' },
             { speaker: 'lumi', text: 'Ich habe eine Idee! Magie wird uns weiterhelfen!', audio: 'day-02-de-02.m4a' },
-            { text: 'Aufmerksam betrachtete sie die Schneeflocken in ihrer Hand. Doch dafür brauchte sie unbedingt deine Hilfe!' }
+            { text: 'Aufmerksam betrachtete sie die Schneeflocken in ihrer Hand. Doch daf\u00fcr brauchte sie unbedingt deine Hilfe!' }
         ]
     },
     en: {

@@ -241,7 +241,7 @@ const RIDDLE_TEXT = {
         ],
         de: [
             'Lumis frostiger Schneeflockenzauber',
-            'Hilf Lumi, die magische Kraft der Schneeflocken zu entfesseln!\n\nFinde alle Schneeflockenpaare mit identischem Muster.\n\nBilde aus den Zahlen jedes Pärchens eine neue Zahl, indem du die kleinere Zahl vor die größere setzt.\n\nAddiere alle so entstandenen Zahlen und ziehe zum Schluss die Zahl der Schneeflocke ab, die keinen Partner hat.\n\nBeispiel: Gehören 1 und 3 sowie 4 und 6 zusammen, rechnest du: 13 + 46 = 59.\n\nWelche magische Zahl verbirgt sich hinter Lumis Schneeflocken?\n\nSchicke deine Lösung an Ines!'
+            'Hilf Lumi, die magische Kraft der Schneeflocken zu entfesseln!\n\nFinde alle Schneeflockenpaare mit identischem Muster.\n\nBilde aus den Zahlen jedes P\u00e4rchens eine neue Zahl, indem du die kleinere Zahl vor die gr\u00f6\u00dfere setzt.\n\nAddiere alle so entstandenen Zahlen und ziehe zum Schluss die Zahl der Schneeflocke ab, die keinen Partner hat.\n\nBeispiel: Geh\u00f6ren 1 und 3 sowie 4 und 6 zusammen, rechnest du: 13 + 46 = 59.\n\nWelche magische Zahl verbirgt sich hinter Lumis Schneeflocken?\n\nSchicke deine L\u00f6sung an Ines!'
         ]
     },
     3: { en: ['Lines Through Time', 'Connect each historical event to the correct year. What do your lines cross out?'], de: ['Linien durch die Zeit', 'Verbinde jedes historische Ereignis mit dem richtigen Jahr. Was streichen deine Verbindungslinien durch?'] },
