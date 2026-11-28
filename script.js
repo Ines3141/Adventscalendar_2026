@@ -168,7 +168,16 @@ const RIDDLE_TEXT = {
             'Oh nein! Lumi hat den Wörterstreuer umgeschüttet! Nun sind diese Wörter verschwunden:\n\nBAUM · UMZUG · WUNSCH · LIED · MOND · LIEB · JAHR · STERN · LAUB\n\nKannst du Lumi helfen, sie wiederzufinden?\n\nMale die Kästchen mit den gefundenen Wörtern in einer Farbe deiner Wahl aus.\n\nPlötzlich erscheint ein Labyrinth! Finde den kürzesten Weg hindurch und entdecke das letzte vermisste Wort.\n\nWelches ist es? Schicke deine Lösung an Lumi!'
         ]
     },
-    2: { en: ['The Hidden Connection', 'What do these four pictures have in common? Look closely — it is not the frame!'], de: ['Die verborgene Gemeinsamkeit', 'Was haben diese vier Bilder gemeinsam? Schau genau hin – es ist nicht der Rahmen!'] },
+    2: {
+        en: [
+            'Lumi’s Frosty Snowflake Magic',
+            'Lumi wants to decorate her winter dress with sparkling snowflakes. But for her dress to reveal its magical powers, she needs matching pairs of snowflakes with identical patterns. Can you help her find them? Create a new number from each pair by placing the smaller number in front of the larger one. Add all the resulting numbers together and finally subtract the number of the snowflake that has no partner. Example: If 1 and 3 form a pair and 4 and 6 form another, calculate: 13 + 46 = 59. What magical number is hidden among Lumi’s snowflakes?'
+        ],
+        de: [
+            'Lumis frostiger Schneeflockenzauber',
+            'Lumi möchte ihr Winterkleid mit funkelnden Schneeflocken schmücken. Doch damit ihr Kleid seine magischen Kräfte entfalten kann, braucht sie immer zwei Schneeflocken mit identischem Muster. Kannst du ihr helfen, alle passenden Pärchen zu finden? Bilde aus den Zahlen jedes Pärchens eine neue Zahl, indem du die kleinere Zahl vor die größere setzt. Addiere alle so entstandenen Zahlen und ziehe zum Schluss die Zahl der Schneeflocke ab, die keinen Partner hat. Beispiel: Gehören 1 und 3 sowie 4 und 6 zusammen, rechnest du: 13 + 46 = 59. Welche magische Zahl verbirgt sich hinter Lumis Schneeflocken?'
+        ]
+    },
     3: { en: ['Lines Through Time', 'Connect each historical event to the correct year. What do your lines cross out?'], de: ['Linien durch die Zeit', 'Verbinde jedes historische Ereignis mit dem richtigen Jahr. Was streichen deine Verbindungslinien durch?'] },
     4: { en: ['One Left Behind', 'Find all matching pairs. One item has no partner. Which is it?'], de: ['Eines bleibt übrig', 'Finde alle zusammengehörenden Paare. Ein Element hat keinen Partner. Welches?'] },
     5: { en: ['Snowflake Nonogram', 'Use the row and column numbers to fill consecutive groups of squares; separate groups by at least one empty square. Bright snowflakes stand out against the dark grid. What letter appears?'], de: ['Schneeflocken-Nonogramm', 'Fülle anhand der Zeilen- und Spaltenzahlen zusammenhängende Felder aus; zwischen Gruppen bleibt mindestens ein Feld frei. Helle Schneeflocken leuchten auf dunklem Grund. Welcher Buchstabe entsteht?'] },
