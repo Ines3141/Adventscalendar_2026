@@ -136,14 +136,22 @@ function runStory() {
         const line = document.createElement('div');
         const speaker = step.speaker || (step.audio ? 'lumi' : 'narrator');
         line.className = 'story-entry story-' + speaker;
-        if (speaker !== 'narrator') { const label = document.createElement('small'); label.textContent = speaker === 'lumi' ? 'Lumi' : (name || tr[lang].noName); line.append(label); }
-        const text = document.createElement('p'); text.textContent = step.text.replaceAll('{name}', name || tr[lang].noName); line.append(text); transcript.append(line);
+        if (speaker !== 'narrator') {
+            const label = document.createElement('small');
+            label.textContent = speaker === 'lumi'
+                ? 'Lumi'
+                : speaker === 'fox'
+                    ? (lang === 'de' ? 'Herr Fuchs' : 'Mr. Fox')
+                    : playerName;
+            line.append(label);
+        }
+        const text = document.createElement('p'); text.textContent = step.text.replaceAll('{name}', () => playerName); line.append(text); transcript.append(line);
         requestAnimationFrame(() => {
             line.scrollIntoView({
                 block: 'end',
                 behavior: 'smooth'
             });
-        }); 
+        });
         const reading = Math.max(1000, text.textContent.split(/\s+/).length * 160 + 350);
         if (!step.audio || !soundEnabled()) { schedule(reading); return; }
         backgroundMusic.pause();
@@ -244,7 +252,16 @@ const RIDDLE_TEXT = {
             'Hilf Lumi, die magische Kraft der Schneeflocken zu entfesseln!\n\nFinde alle Schneeflockenpaare mit identischem Muster.\n\nBilde aus den Zahlen jedes P\u00e4rchens eine neue Zahl, indem du die kleinere Zahl vor die gr\u00f6\u00dfere setzt.\n\nAddiere alle so entstandenen Zahlen und ziehe zum Schluss die Zahl der Schneeflocke ab, die keinen Partner hat.\n\nBeispiel: Geh\u00f6ren 1 und 3 sowie 4 und 6 zusammen, rechnest du: 13 + 46 = 59.\n\nWelche magische Zahl verbirgt sich hinter Lumis Schneeflocken?\n\nSchicke deine L\u00f6sung an Ines!'
         ]
     },
-    3: { en: ['Lines Through Time', 'Connect each historical event to the correct year. What do your lines cross out?'], de: ['Linien durch die Zeit', 'Verbinde jedes historische Ereignis mit dem richtigen Jahr. Was streichen deine Verbindungslinien durch?'] },
+    3: {
+        en: [
+            "At Mr. Fox's",
+            'The fox serves a variety of treats. What do they all have in common?\n\nSend your answer to Ines!'
+        ],
+        de: [
+            'Bei Herrn Fuchs',
+            'Der Fuchs serviert verschiedene Leckereien. Was haben sie alle gemeinsam?\n\nSchicke deine L\u00f6sung an Ines!'
+        ]
+    },
     4: { en: ['One Left Behind', 'Find all matching pairs. One item has no partner. Which is it?'], de: ['Eines bleibt übrig', 'Finde alle zusammengehörenden Paare. Ein Element hat keinen Partner. Welches?'] },
     5: { en: ['Snowflake Nonogram', 'Use the row and column numbers to fill consecutive groups of squares; separate groups by at least one empty square. Bright snowflakes stand out against the dark grid. What letter appears?'], de: ['Schneeflocken-Nonogramm', 'Fülle anhand der Zeilen- und Spaltenzahlen zusammenhängende Felder aus; zwischen Gruppen bleibt mindestens ein Feld frei. Helle Schneeflocken leuchten auf dunklem Grund. Welcher Buchstabe entsteht?'] },
     6: { en: ['The Last Gear', 'In which direction does the final gear turn?'], de: ['Das letzte Zahnrad', 'In welche Richtung dreht sich das letzte Zahnrad?'] },

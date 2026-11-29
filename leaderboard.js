@@ -11,4 +11,5 @@ window.LUMI_LEADERBOARD = [
     { name: "Siwia", stars: 0 }, // Silvia 
     { name: "Linnpinn", stars: 0 }, // Linn
     { name: "Monimix29", stars: 0 }, // Ronja
+    { name: "JK", stars: 0 }, // Jorgen
 ];

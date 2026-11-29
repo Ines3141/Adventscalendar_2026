@@ -55,3 +55,34 @@ window.LUMI_STORIES[2] = {
         ]
     }
 };
+window.LUMI_STORIES[3] = {
+    image: 'images/story/day-03.png',
+    de: {
+        title: 'Eine unerwartete Einladung',
+        steps: [
+            { text: 'Lumi und {name} erreichten schlie\u00dflich den Waldrand.' },
+            { speaker: 'lumi', text: 'Siehst du das? Da vorne steht jemand!', audio: 'day-03-de-01.m4a' },
+            { text: '{name} nickte. Ein Fuchs stand regungslos im Schnee, mit einem leichten L\u00e4cheln im Gesicht.' },
+            { speaker: 'lumi', text: 'Hallo! Hast du gesehen, ob etwas vom Himmel gefallen ist?', audio: 'day-03-de-02.m4a' },
+            { text: 'Der Fuchs nickte.' },
+            { speaker: 'fox', text: 'In der Tat! Ich habe etwas gefunden und mit in meinen Fuchsbau genommen. Kommt doch mit! Ich habe auch Kuchen!', audio: 'day-03-de-03.m4a' },
+            { speaker: 'lumi', text: 'Ohhh!', audio: 'day-03-ohhh.m4a' },
+            { text: 'Begeistert bei dem Gedanken an Kuchen folgte Lumi sofort Herrn Fuchs.' },
+            { text: '{name} blickte den beiden skeptisch hinterher.' }
+        ]
+    },
+    en: {
+        title: 'An unexpected invitation',
+        steps: [
+            { text: 'Lumi and {name} finally reached the edge of the forest.' },
+            { speaker: 'lumi', text: 'Do you see that? Someone is standing over there!', audio: 'day-03-en-01.m4a' },
+            { text: '{name} nodded. A fox stood quietly in the snow, a faint smile on his face.' },
+            { speaker: 'lumi', text: 'Hello! Have you seen anything falling from the sky?', audio: 'day-03-en-02.m4a' },
+            { text: 'The fox nodded.' },
+            { speaker: 'fox', text: 'Indeed! I picked something up and took it back to my den. Please, come along. I have cake, too!', audio: 'day-03-en-03.m4a' },
+            { speaker: 'lumi', text: 'Ohhh!', audio: 'day-03-ohhh.m4a' },
+            { text: 'Excited at the thought of cake, Lumi immediately followed Mr. Fox.' },
+            { text: '{name} watched the two of them with suspicion.' }
+        ]
+    }
+};

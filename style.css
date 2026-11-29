@@ -2150,3 +2150,23 @@ button {
         background: #e4d4c1;
         clip-path: polygon( 0 10%, 12% 14%, 20% 0, 35% 10%, 49% 2%, 62% 10%, 79% 0, 85% 12%, 100% 8%, 95% 35%, 100% 50%, 95% 65%, 100% 92%, 85% 88%, 78% 100%, 64% 90%, 48% 98%, 35% 90%, 20% 100%, 12% 88%, 0 92%, 5% 65%, 0 50%, 5% 35% );
     }
+
+.story-fox {
+    align-self: flex-end;
+    max-width: 85%;
+    text-align: right;
+}
+
+    .story-fox small {
+        color: #b87538;
+        font-weight: bold;
+    }
+
+    .story-fox p {
+        background: #f3d8b5;
+        color: #58351f;
+        border: 1px solid #d6a36c;
+        border-radius: 18px 18px 4px 18px;
+        padding: 14px 18px;
+        text-align: left;
+    }
