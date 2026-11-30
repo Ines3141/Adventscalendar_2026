@@ -2,7 +2,7 @@
 // Edit leaderboard names in leaderboard.js.
 
 "use strict";
-const EDITOR_MODE = false;
+const EDITOR_MODE = true;
 /** Original, synthesized sound effects. All sound requires an explicit opt-in. */
 let context;
 let musicEnabled = localStorage.getItem('winter-music') !== 'off';
@@ -406,9 +406,77 @@ function bind() {
                 fail();
         }
     }
+    if (img) bindPuzzleDrawing(img);
     document.querySelector('#print')?.addEventListener('click', () => window.print());
 
 }
+// Drawing tools: independent saved strokes for each puzzle and language.
+function bindPuzzleDrawing(img) {
+    const art = img.parentElement;
+    const de = lang === 'de';
+    const key = 'lumi-drawing-v1-' + active + '-' + lang;
+    let strokes = [], current = null, pointer = null, mode = 'scroll', color = '#f5d329';
+    try { strokes = JSON.parse(localStorage.getItem(key) || '[]'); if (!Array.isArray(strokes)) strokes = []; } catch { strokes = []; }
+    const toolbar = document.createElement('div');
+    toolbar.className = 'lumi-draw-tools';
+    toolbar.hidden = true;
+    toolbar.innerHTML = `<div class="lumi-draw-buttons">${[['scroll', de ? 'Scrollen' : 'Scroll'], ['highlight', de ? 'Markieren' : 'Highlight'], ['pen', de ? 'Zeichnen' : 'Draw'], ['erase', de ? 'Radieren' : 'Erase']].map(([m, t]) => `<button type="button" data-tool="${m}" aria-pressed="${m === 'scroll'}">${t}</button>`).join('')}<button type="button" data-action="undo">${de ? 'R\u00fcckg\u00e4ngig' : 'Undo'}</button><button type="button" data-action="clear">${de ? 'Alles l\u00f6schen' : 'Clear all'}</button></div><div class="lumi-draw-buttons">${[['#f5d329', de ? 'Gelb' : 'Yellow'], ['#53b96b', de ? 'Gr\u00fcn' : 'Green'], ['#3689df', de ? 'Blau' : 'Blue'], ['#e34c55', de ? 'Rot' : 'Red'], ['#202020', de ? 'Schwarz' : 'Black']].map(([c, t]) => `<button type="button" class="lumi-swatch" data-color="${c}" style="--ink:${c}" aria-label="${t}" title="${t}" aria-pressed="${c === color}"></button>`).join('')}</div><small>${de ? 'W\u00e4hle Markieren oder Zeichnen und ziehe mit der Maus oder dem Finger.' : 'Choose Highlight or Draw and drag with your mouse or finger.'}</small><small role="status" class="lumi-save-status"></small>`;
+    art.before(toolbar);
+    const canvas = document.createElement('canvas');
+    canvas.className = 'lumi-draw-canvas';
+    canvas.hidden = true;
+    art.append(canvas);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    function save() {
+        try { localStorage.setItem(key, JSON.stringify(strokes)); toolbar.querySelector('.lumi-save-status').textContent = de ? 'Auf diesem Ger\u00e4t gespeichert.' : 'Saved on this device.'; }
+        catch { toolbar.querySelector('.lumi-save-status').textContent = de ? 'Speichern nicht m\u00f6glich.' : 'Unable to save.'; }
+    }
+    function paint() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of [...strokes, ...(current ? [current] : [])]) {
+            if (!s.points.length) continue;
+            ctx.globalCompositeOperation = s.mode === 'erase' ? 'destination-out' : 'source-over';
+            ctx.globalAlpha = s.mode === 'highlight' ? .36 : 1;
+            ctx.strokeStyle = ctx.fillStyle = s.color;
+            ctx.lineWidth = canvas.width * (s.mode === 'highlight' ? .025 : s.mode === 'erase' ? .035 : .004);
+            ctx.lineCap = ctx.lineJoin = 'round';
+            const [x, y] = s.points[0];
+            ctx.beginPath(); ctx.moveTo(x * canvas.width, y * canvas.height);
+            if (s.points.length === 1) ctx.lineTo(x * canvas.width + .01, y * canvas.height);
+            else for (const p of s.points.slice(1)) ctx.lineTo(p[0] * canvas.width, p[1] * canvas.height);
+            ctx.stroke();
+        }
+        ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+        toolbar.querySelector('[data-action="undo"]').disabled = !strokes.length;
+    }
+    function layout() {
+        if (!img.naturalWidth || !img.clientWidth || !img.clientHeight) { canvas.hidden = true; return; }
+        const r = img.getBoundingClientRect(), a = art.getBoundingClientRect();
+        const scale = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight);
+        const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+        Object.assign(canvas.style, { left: (r.left - a.left - art.clientLeft + art.scrollLeft + (r.width - w) / 2) + 'px', top: (r.top - a.top - art.clientTop + art.scrollTop + (r.height - h) / 2) + 'px', width: w + 'px', height: h + 'px' });
+        canvas.width = 1600; canvas.height = Math.max(1, Math.round(1600 * h / w)); canvas.hidden = false; paint();
+    }
+    function ready() { toolbar.hidden = !img.naturalWidth; layout(); }
+    img.addEventListener('load', ready); img.addEventListener('error', () => { toolbar.hidden = true; canvas.hidden = true; });
+    const observer = new ResizeObserver(() => { if (!img.isConnected) { observer.disconnect(); return; } layout(); });
+    observer.observe(img); observer.observe(art);
+    if (img.complete) ready();
+    toolbar.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.tool) { mode = b.dataset.tool; canvas.classList.toggle('drawing', mode !== 'scroll'); toolbar.querySelectorAll('[data-tool]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }
+        if (b.dataset.color) { color = b.dataset.color; toolbar.querySelectorAll('[data-color]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); if (mode === 'scroll' || mode === 'erase') toolbar.querySelector('[data-tool="highlight"]').click(); }
+        if (b.dataset.action === 'undo') { strokes.pop(); paint(); save(); }
+        if (b.dataset.action === 'clear' && confirm(de ? 'Alle Markierungen wirklich l\u00f6schen?' : 'Clear all markings?')) { strokes = []; paint(); save(); }
+    });
+    function point(e) { const r = canvas.getBoundingClientRect(); return [Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))].map(x => Math.round(x * 10000) / 10000); }
+    canvas.addEventListener('pointerdown', e => { if (mode === 'scroll' || pointer !== null || e.button !== 0) return; e.preventDefault(); pointer = e.pointerId; canvas.setPointerCapture(pointer); current = { mode, color, points: [point(e)] }; paint(); });
+    canvas.addEventListener('pointermove', e => { if (e.pointerId !== pointer || !current) return; current.points.push(point(e)); paint(); });
+    function finish(e) { if (e.pointerId !== pointer || !current) return; strokes.push(current); current = null; pointer = null; paint(); save(); }
+    canvas.addEventListener('pointerup', finish); canvas.addEventListener('pointercancel', finish); canvas.addEventListener('lostpointercapture', finish);
+}
+
 function onEscape(e) {
     if (e.key === 'Escape' && active) {
         active = 0;

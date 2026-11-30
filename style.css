@@ -2170,3 +2170,92 @@ button {
         padding: 14px 18px;
         text-align: left;
     }
+/* Lumi drawing tools */
+.riddle-sheet-art {
+    position: relative;
+}
+
+.lumi-draw-tools {
+    flex: 0 0 auto;
+    background: #fff9e9;
+    color: #244b3b;
+    padding: 8px;
+    border: 1px solid #c9b47e;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+    .lumi-draw-tools[hidden], .lumi-draw-canvas[hidden] {
+        display: none !important;
+    }
+
+.lumi-draw-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 4px 0;
+}
+
+    .lumi-draw-buttons button {
+        min-height: 44px;
+        padding: 7px 12px;
+        border: 1px solid #a99b79;
+        border-radius: 8px;
+        background: white;
+        color: #244b3b;
+        font: 15px system-ui,sans-serif;
+    }
+
+        .lumi-draw-buttons button[aria-pressed="true"] {
+            background: #28543e;
+            color: white;
+            outline: 2px solid #c79b45;
+            outline-offset: 1px;
+        }
+
+        .lumi-draw-buttons button.lumi-swatch {
+            background: var(--ink);
+            width: 44px;
+        }
+
+        .lumi-draw-buttons button:disabled {
+            opacity: .45;
+        }
+
+.lumi-draw-tools small {
+    display: block;
+    font: 12px/1.4 system-ui,sans-serif;
+}
+
+.lumi-draw-canvas {
+    position: absolute;
+    pointer-events: none;
+}
+
+    .lumi-draw-canvas.drawing {
+        pointer-events: auto;
+        touch-action: none;
+        cursor: crosshair;
+    }
+
+@media screen and (max-width:700px), screen and (max-height:600px) and (orientation:landscape) {
+    .riddle-view:not(.puzzle-only) .lumi-draw-tools {
+        display: none;
+    }
+
+    .riddle-view.puzzle-only .riddle-sheet-art {
+        min-height: 180px;
+    }
+
+    .lumi-draw-buttons button {
+        font-size: 13px;
+        padding: 5px 8px;
+    }
+}
+
+@media print {
+    .lumi-draw-tools, .lumi-draw-canvas {
+        display: none !important;
+    }
+}
