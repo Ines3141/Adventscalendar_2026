@@ -203,14 +203,8 @@ function available(day) {
     );
 }
 
-// Secret testing command for Lumi's creator. Only unlocked for the editor's name.
-const EDITOR_NAME = 'InesTimBanana';
-function isEditorName() { return name.trim() === EDITOR_NAME; }
+// Secret testing command for Lumi's creator
 window.lumiEditor = function (enabled = true) {
-    if (!isEditorName()) {
-        console.log("🔒 Lumi editor is locked.");
-        return;
-    }
     preview = enabled;
     render();
     console.log(
@@ -219,6 +213,11 @@ window.lumiEditor = function (enabled = true) {
             : "🎄 Lumi editor mode OFF — normal calendar!"
     );
 };
+// Players named "InesTimBanana" get the editor mode (all doors unlocked) automatically.
+function unlockForEditorName() {
+    if (name.trim() === 'InesTimBanana' && !preview)
+        window.lumiEditor(true);
+}
 function elf(size = 'small') { return `<img class="elf elf-${size}" src="${base}lumi-illustrated.png" alt="Lumi, the winter elf" />`; }
 function snow() { return `<div class="floating-snow" aria-hidden="true">${Array.from({ length: 22 }, (_, i) => `<i style="--i:${i};--x:${(i * 37) % 100}%;--d:${(i * 7) % 15}s;--t:${12 + (i % 8) * 2}s">${i % 3 === 0 ? '❄' : '✧'}</i>`).join('')}</div>`; }
 function soundButton() {
@@ -301,6 +300,7 @@ function bind() {
     document.querySelector('#peek-calendar')?.addEventListener('click', () => {
         name = (document.querySelector('#name-input')?.value || name).trim();
         if (name) localStorage.setItem('winter-player-name', name);
+        unlockForEditorName();
         peeking = true;
         welcomed = true;
         cinematic = false;
@@ -342,7 +342,7 @@ function bind() {
         name = e.target.value.slice(0, 28);
         localStorage.setItem('winter-player-name', name.trim());
     });
-    const finish = () => { backgroundMusic.pause(); name = name.trim(); localStorage.setItem('winter-player-name', name); welcomed = true; peeking = false; localStorage.setItem('winter-new-welcome', 'yes'); cinematic = true; playSound('magic'); render(); };
+    const finish = () => { backgroundMusic.pause(); name = name.trim(); localStorage.setItem('winter-player-name', name); welcomed = true; peeking = false; localStorage.setItem('winter-new-welcome', 'yes'); cinematic = true; playSound('magic'); unlockForEditorName(); render(); };
     document.querySelector('#begin')?.addEventListener('click', finish);
     document.querySelector('#name-input')?.addEventListener('focus', startBackgroundMusic);
     document.querySelector('#skip')?.addEventListener('click', finish);
@@ -492,5 +492,7 @@ function onEscape(e) {
 }
 document.addEventListener('keydown', onEscape);
 document.addEventListener('click', startBackgroundMusic);
+// Reloads keep the name from localStorage, so the editor mode is re-applied here too.
+unlockForEditorName();
 render();
 void loadLeaderboard();
