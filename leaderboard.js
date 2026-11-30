@@ -16,4 +16,6 @@ window.LUMI_LEADERBOARD = [
     { name: "Miraculix", stars: 0 }, // Ralf
     { name: "Pharma-Wichtel", stars: 0 }, // Julia
     { name: "Ocular", stars: 0 }, // Lars
+    { name: "Legolas", stars: 0 }, // Finn
+    { name: "Alex:D", stars: 0 }, // Alex chemie
 ];
