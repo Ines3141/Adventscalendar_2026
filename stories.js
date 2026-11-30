@@ -3,14 +3,15 @@ window.LUMI_STORIES = {
     1: {
         image: 'images/story/day-01.jpg',
         de: {
-            title: 'Eine überraschende Begegnung', steps: [
+            title: 'Eine \u00fcberraschende Begegnung',
+            steps: [
                 { text: 'Vorsichtig kletterte Lumi die Himmelsleiter hinunter, um die drei verlorenen Sterne zu suchen.' },
-                { text: 'Kaum hatte sie den verschneiten Boden erreicht, begegnete sie einem kleinen Männchen namens {name}.' },
-                { text: 'Ohhh, wie schön, dass ich nicht alleine bin!', audio: 'day-01-de-01.m4a' },
-                { text: 'Vor Freude riss Lumi die Arme in die Höhe und stieß versehentlich gegen {name}.' },
+                { text: 'Kaum hatte sie den verschneiten Boden erreicht, begegnete sie einem kleinen M\u00e4nnchen namens {name}.' },
+                { text: 'Ohhh, wie sch\u00f6n, dass ich nicht alleine bin!', audio: 'day-01-de-01.m4a' },
+                { text: 'Vor Freude riss Lumi die Arme in die H\u00f6he und stie\u00df versehentlich gegen {name}.' },
                 { speaker: 'guest', text: 'Mmmph ... Grrr!', audio: 'day-01-grumble.m4a' },
                 { text: 'Oh nein ... nicht schon wieder!', audio: 'day-01-de-02.m4a' },
-                { text: 'Alle Sachen lagen plötzlich verstreut im Schnee.' },
+                { text: 'Alle Sachen lagen pl\u00f6tzlich verstreut im Schnee.' },
                 { text: 'Hilf {name}, die verlorenen Dinge wiederzufinden!' }
             ]
         },
