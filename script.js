@@ -203,8 +203,14 @@ function available(day) {
     );
 }
 
-// Secret testing command for Lumi's creator
+// Secret testing command for Lumi's creator. Only unlocked for the editor's name.
+const EDITOR_NAME = 'InesTimBanana';
+function isEditorName() { return name.trim() === EDITOR_NAME; }
 window.lumiEditor = function (enabled = true) {
+    if (!isEditorName()) {
+        console.log("🔒 Lumi editor is locked.");
+        return;
+    }
     preview = enabled;
     render();
     console.log(
