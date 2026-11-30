@@ -2,7 +2,7 @@
 // Edit leaderboard names in leaderboard.js.
 
 "use strict";
-const EDITOR_MODE = true;
+const EDITOR_MODE = false;
 /** Original, synthesized sound effects. All sound requires an explicit opt-in. */
 let context;
 let musicEnabled = localStorage.getItem('winter-music') !== 'off';
