@@ -3,6 +3,8 @@
 
 "use strict";
 const EDITOR_MODE = false;
+let today = null; // { year, month (0–11), day } in deutscher Zeit, einmal pro Seitenaufruf
+
 /** Original, synthesized sound effects. All sound requires an explicit opt-in. */
 let context;
 let musicEnabled = localStorage.getItem('winter-music') !== 'off';
@@ -177,7 +179,6 @@ let sent = new Set(JSON.parse(localStorage.getItem('winter-sent-days') || '[]'))
 let preview = EDITOR_MODE && localStorage.getItem('winter-preview') === 'yes';
 let leaders = [];
 let leaderboardOpen = false;
-function countdownDays() { const now = new Date(); const year = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear(); const target = new Date(year, 11, 1); return Math.max(0, Math.ceil((target.getTime() - new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()) / 86400000)); }
 function countdown() {
     const n = countdownDays(); if (n === 0)
         return ''; const de = lang === 'de'; return `<section class="tear-countdown" aria-label="${de ? 'Countdown bis Dezember' : 'Countdown to December'}"><div class="tear-pin">✦</div><div class="tear-top">${de ? 'NOCH' : 'ONLY'}</div><div class="tear-number">${n}</div><div class="tear-bottom">${de ? (n === 1 ? 'TAG BIS ZUM ADVENT' : 'TAGE BIS ZUM ADVENT') : (n === 1 ? 'DAY UNTIL ADVENT' : 'DAYS UNTIL ADVENT')}</div><div class="tear-perforation">✂ ┄ ┄ ┄ ┄ ┄ ┄</div><p>${de ? 'Lumi zählt die Tage bis zum ersten Türchen!' : 'Lumi is counting down to the first door!'}</p><button class="countdown-share" id="share-countdown">${de ? '✉ Einladung teilen' : '✉ Share invitation'}</button></section>`;
@@ -195,12 +196,33 @@ const tr = {
 };
 const esc = (v) => v.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+function countdownDays() {
+    if (!today) return 0;
+    const year = today.month === 11 ? today.year + 1 : today.year;
+    const target = Date.UTC(year, 11, 1);
+    const todayUtc = Date.UTC(today.year, today.month, today.day);
+    return Math.max(0, Math.round((target - todayUtc) / 86400000));
+}
+
 function available(day) {
-    const now = new Date();
-    return preview || (
-        now.getMonth() === 11 &&
-        now.getDate() >= day
-    );
+    if (preview) return true;
+    return !!today && today.month === 11 && today.day >= day;
+}
+
+async function loadToday() {
+    try {
+        const res = await fetch('./today.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const { date } = await res.json(); // z. B. "2026-12-01"
+        const [year, month, day] = date.split('-').map(Number);
+        today = { year, month: month - 1, day };
+        console.log('Heute (Webseite):', today);
+    } catch (err) {
+        console.log('Webseite nicht erreichbar, nehme Gerätedatum:', err);
+        const now = new Date();
+        today = { year: now.getFullYear(), month: now.getMonth(), day: now.getDate() };
+        console.log('Heute (Gerät):', today);
+    }
 }
 
 // Secret testing command for Lumi's creator
@@ -494,5 +516,5 @@ document.addEventListener('keydown', onEscape);
 document.addEventListener('click', startBackgroundMusic);
 // Reloads keep the name from localStorage, so the editor mode is re-applied here too.
 unlockForEditorName();
-render();
+loadToday().then(render);
 void loadLeaderboard();
