@@ -145,3 +145,24 @@ window.LUMI_STORIES[5] = {
         ]
     }
 };
+window.LUMI_STORIES[6] = {
+    image: 'images/story/day-06.png',
+    de: {
+        title: 'Ein leuchtender Nikolaustag',
+        steps: [
+            { text: 'Auf der anderen Seite der Br\u00fccke entdeckte Lumi eine Schlittenspur im Schnee.' },
+            { text: 'Neugierig folgten die beiden der Spur, bis sie pl\u00f6tzlich vor einem alten Mann mit einem langen wei\u00dfen Bart und einer pr\u00e4chtigen Bischofsm\u00fctze standen.' },
+            { speaker: 'nikolaus', text: 'Hohoho! Da kommt ihr ja gerade richtig! Ich habe ein kleines Problem mit meiner Lichterkette. K\u00f6nnt ihr mir helfen, sie wieder zum Leuchten zu bringen?', audio: 'day-06-de-01.m4a' },
+            { text: 'Lumi nickte begeistert und betrachtete die vielen kleinen Gl\u00fchbirnen.' }
+        ]
+    },
+    en: {
+        title: 'A Bright St. Nicholas Day',
+        steps: [
+            { text: 'On the other side of the bridge, Lumi discovered sleigh tracks in the snow.' },
+            { text: 'Curiously, the two followed the tracks until they suddenly found themselves standing before an old man with a long white beard and a magnificent bishop\'s mitre.' },
+            { speaker: 'nikolaus', text: 'Ho ho ho! You have arrived just in time! I have a little problem with my string of lights. Can you help me make them shine again?', audio: 'day-06-en-01.m4a' },
+            { text: 'Lumi nodded enthusiastically and examined the many little light bulbs.' }
+        ]
+    }
+};

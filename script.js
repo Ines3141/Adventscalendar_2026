@@ -163,7 +163,9 @@ function runStory() {
                 ? 'Lumi'
                 : speaker === 'fox'
                     ? (lang === 'de' ? 'Herr Fuchs' : 'Mr. Fox')
-                    : playerName;
+                    : speaker === 'nikolaus'
+                        ? (lang === 'de' ? 'Nikolaus' : 'St. Nicholas')
+                        : playerName;
             line.append(label);
         }
         const text = document.createElement('p'); text.textContent = step.text.replaceAll('{name}', () => playerName); line.append(text); transcript.append(line);
@@ -334,7 +336,16 @@ const RIDDLE_TEXT = {
             'Um die Br\u00fccke zu reparieren, verbinde die passenden P\u00e4rchen.\n\nWelche Einzelteile kannst du auf den Br\u00fccken entdecken?\n\nAchte dabei besonders auf die Reihenfolge!\n\nWas kannst du erkennen?\n\nSchicke deine L\u00f6sung an Ines!'
         ]
     },
-    6: { en: ['The Last Gear', 'In which direction does the final gear turn?'], de: ['Das letzte Zahnrad', 'In welche Richtung dreht sich das letzte Zahnrad?'] },
+    6: {
+        en: [
+            'The Secret of the Christmas Lights',
+            'Help St. Nicholas make his Christmas lights shine!\n\nThe numbers along the edges indicate how many light bulbs should be lit in each row and column.\n\nTwo lit bulbs must not be directly adjacent horizontally or vertically. Diagonal neighbours are allowed.\n\nHave you found all the lit bulbs? Now take a closer look at the pattern of lit and unlit bulbs in each row.\n\nWhat hidden message can you discover?\n\nSend your answer to Ines!'
+        ],
+        de: [
+            'Das Geheimnis der Lichterkette',
+            'Hilf dem Nikolaus, seine Lichterkette zum Leuchten zu bringen!\n\nDie Zahlen am Rand geben an, wie viele Gl\u00fchbirnen in der jeweiligen Zeile und Spalte leuchten sollen.\n\nZwei leuchtende Gl\u00fchbirnen d\u00fcrfen weder waagerecht noch senkrecht direkt nebeneinanderliegen. Diagonal d\u00fcrfen sie sich jedoch ber\u00fchren.\n\nHast du alle leuchtenden Gl\u00fchbirnen gefunden? Dann betrachte das Muster aus leuchtenden und ausgeschalteten Gl\u00fchbirnen in den einzelnen Zeilen genauer.\n\nWelche Botschaft verbirgt sich darin?\n\nSchicke deine L\u00f6sung an Ines!'
+        ]
+    },
     7: { en: ['Lumi’s Paper Disaster', 'Oh no! Lumi cut everything into pieces. Help put them back together. What do you find?'], de: ['Lumis Papierschlamassel', 'Oh nein! Lumi hat alles zerschnitten. Hilf ihr, die Teile wieder zusammenzusetzen. Was entdeckst du?'] },
     8: { en: ['Sudoku', 'Complete the Sudoku using the clues in the grid.'], de: ['Sudoku', 'Vervollständige das Sudoku mithilfe der vorgegebenen Zahlen.'] },
     9: { en: ['A Puzzle in the Instructions', 'The instructions on your puzzle are part of the riddle. Read them carefully.'], de: ['Ein Rätsel in der Anleitung', 'Die Anweisungen auf deinem Rätsel gehören zur Aufgabe. Lies sie aufmerksam.'] },

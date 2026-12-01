@@ -2304,3 +2304,24 @@ button {
         animation: none;
     }
 }
+/* Nikolaus dialogue */
+
+.story-nikolaus {
+    align-self: flex-end;
+    max-width: 85%;
+    text-align: right;
+}
+
+    .story-nikolaus small {
+        color: #b98b39;
+        font-weight: bold;
+    }
+
+    .story-nikolaus p {
+        background: #8c2635;
+        color: #fff5df;
+        border: 2px solid #d6ad58;
+        border-radius: 18px 18px 4px 18px;
+        padding: 14px 18px;
+        text-align: left;
+    }
