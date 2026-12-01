@@ -209,13 +209,19 @@ function available(day) {
     return !!today && today.month === 11 && today.day >= day;
 }
 
+
+
 async function loadToday() {
     try {
-        const res = await fetch('./today.json', { cache: 'no-store' });
+        const res = await fetch('./', { method: 'HEAD', cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const { date } = await res.json(); // z. B. "2026-12-01"
-        const [year, month, day] = date.split('-').map(Number);
-        today = { year, month: month - 1, day };
+        const header = res.headers.get('Date');
+        if (!header) throw new Error('Kein Date-Header');
+        const parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'Europe/Berlin', year: 'numeric', month: 'numeric', day: 'numeric'
+        }).formatToParts(new Date(Date.parse(header)));
+        const get = t => Number(parts.find(p => p.type === t).value);
+        today = { year: get('year'), month: get('month') - 1, day: get('day') };
         console.log('Heute (Webseite):', today);
     } catch (err) {
         console.log('Webseite nicht erreichbar, nehme Gerätedatum:', err);
