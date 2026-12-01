@@ -152,7 +152,7 @@ window.LUMI_STORIES[6] = {
         steps: [
             { text: 'Auf der anderen Seite der Br\u00fccke entdeckte Lumi eine Schlittenspur im Schnee.' },
             { text: 'Neugierig folgten die beiden der Spur, bis sie pl\u00f6tzlich vor einem alten Mann mit einem langen wei\u00dfen Bart und einer pr\u00e4chtigen Bischofsm\u00fctze standen.' },
-            { speaker: 'nikolaus', text: 'Hohoho! Da kommt ihr ja gerade richtig! Ich habe ein kleines Problem mit meiner Lichterkette. K\u00f6nnt ihr mir helfen, sie wieder zum Leuchten zu bringen?', audio: 'day-06-de-01.m4a' },
+            { speaker: 'nikolaus', text: 'Hohoho! Da kommt ihr ja gerade richtig! Ich habe ein kleines Problem mit meiner Lichterkette. K\u00f6nnt ihr mir helfen, sie wieder zum Leuchten zu bringen?', audio: 'day-06-de-01.ogg' },
             { text: 'Lumi nickte begeistert und betrachtete die vielen kleinen Gl\u00fchbirnen.' }
         ]
     },
@@ -161,8 +161,58 @@ window.LUMI_STORIES[6] = {
         steps: [
             { text: 'On the other side of the bridge, Lumi discovered sleigh tracks in the snow.' },
             { text: 'Curiously, the two followed the tracks until they suddenly found themselves standing before an old man with a long white beard and a magnificent bishop\'s mitre.' },
-            { speaker: 'nikolaus', text: 'Ho ho ho! You have arrived just in time! I have a little problem with my string of lights. Can you help me make them shine again?', audio: 'day-06-en-01.m4a' },
+            { speaker: 'nikolaus', text: 'Ho ho ho! You have arrived just in time! I have a little problem with my string of lights. Can you help me make them shine again?', audio: 'day-06-en-01.ogg' },
             { text: 'Lumi nodded enthusiastically and examined the many little light bulbs.' }
+        ]
+    }
+};
+window.LUMI_STORIES[7] = {
+    image: 'images/story/day-07.png',
+    de: {
+        title: 'Ein r\u00e4tselhafter Fund',
+        steps: [
+            { text: 'Nachdem Lumi und {name} dem Nikolaus geholfen hatten, seine Lichterkette wieder zum Leuchten zu bringen, verabschiedeten sie sich von ihm.' },
+            { text: 'Die beiden standen im Schnee und winkten ihm hinterher, bis er mit seinem Schlitten in der Ferne verschwand.' },
+            { text: 'Pl\u00f6tzlich zeigte Lumi \u00fcberrascht auf den Boden.' },
+            { text: 'Dort lag ein kleiner Zettel im Schnee!' },
+            { text: 'Neugierig hob Lumi den Zettel auf. Gemeinsam betrachteten die beiden, was darauf geschrieben stand.' }
+        ]
+    },
+    en: {
+        title: 'A Mysterious Discovery',
+        steps: [
+            { text: 'After helping St. Nicholas make his Christmas lights shine again, Lumi and {name} said goodbye to him.' },
+            { text: 'The two stood in the snow, waving until he disappeared into the distance on his sleigh.' },
+            { text: 'Suddenly, Lumi pointed at the ground in surprise.' },
+            { text: 'There was a small piece of paper lying in the snow!' },
+            { text: 'Curiously, Lumi picked it up. Together, they looked at what was written on it.' }
+        ]
+    }
+};
+window.LUMI_STORIES[8] = {
+    image: 'images/story/day-08.png',
+    de: {
+        title: 'Eine geheimnisvolle Melodie',
+        steps: [
+            { text: 'Lumi lachte noch immer \u00fcber den albernen Zettel, als {name} pl\u00f6tzlich aufgeregt auf und ab h\u00fcpfte.' },
+            { text: 'Ganz au\u00dfer Atem rief {name}:' },
+            { speaker: 'guest', text: 'Lumi!!! Da vorne leuchtet etwas! Und ich kann etwas h\u00f6ren!!!', audio: 'day-08-de-01.m4a' },
+            { text: 'Lumi verstummte und lauschte aufmerksam.' },
+            { text: 'Aus der Ferne erklang eine leise, wundersch\u00f6ne Melodie.' },
+            { text: 'Es war, als wollte ihnen die Melodie etwas erz\u00e4hlen.' },
+            { text: 'Doch was?' }
+        ]
+    },
+    en: {
+        title: 'A Mysterious Melody',
+        steps: [
+            { text: 'Lumi was still laughing at the silly note when {name} suddenly started jumping up and down excitedly.' },
+            { text: 'Completely out of breath, {name} exclaimed:' },
+            { speaker: 'guest', text: "Lumi!!! There's a bright light over there! And I can hear something!!!", audio: 'day-08-en-01.m4a' },
+            { text: 'Lumi fell silent and listened carefully.' },
+            { text: 'A soft, beautiful melody could be heard in the distance.' },
+            { text: 'It was as though the melody was trying to tell them something.' },
+            { text: 'But what?' }
         ]
     }
 };

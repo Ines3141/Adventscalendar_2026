@@ -2325,3 +2325,434 @@ button {
         padding: 14px 18px;
         text-align: left;
     }
+
+/* DAY 08 - Magical Piano */
+
+.music-view .modal-card {
+    overflow-y: auto;
+}
+
+.music-heading {
+    text-align: center;
+    padding: 12px 18px;
+}
+
+    .music-heading p {
+        white-space: pre-line;
+        line-height: 1.5;
+    }
+
+.music-puzzle {
+    max-width: 650px;
+    margin: 16px auto;
+    padding: clamp(12px, 4vw, 26px);
+    background: linear-gradient(145deg, #28543e, #123426);
+    border: 2px solid #cba66b;
+    border-radius: 18px;
+    color: #fff5df;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,.18);
+}
+
+.music-decoration {
+    font-size: 28px;
+    color: #e7c785;
+    letter-spacing: 12px;
+    margin-bottom: 18px;
+}
+
+.music-puzzle button {
+    font-family: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+#music-play {
+    background: linear-gradient(#f5dda5, #d5ac62);
+    color: #382b1a;
+    border: 1px solid #e6c78a;
+    border-radius: 30px;
+    padding: 14px 24px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+#music-status {
+    min-height: 24px;
+    color: #f5dda5;
+    font-size: 15px;
+    margin: 12px 0;
+}
+
+.music-keyboard {
+    display: flex;
+    gap: 3px;
+    width: 100%;
+    margin: 18px auto 24px;
+}
+
+    .music-keyboard .music-key {
+        flex: 1;
+        min-width: 0;
+        height: clamp(115px, 28vw, 210px);
+        padding: 0 0 18px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        background: linear-gradient(#fffdf5, #e8ddc6);
+        color: #28543e;
+        border: 1px solid #b6a58a;
+        border-radius: 3px 3px 7px 7px;
+        box-shadow: 0 5px 0 #a99b80;
+        font-size: clamp(18px, 4vw, 28px);
+        font-weight: bold;
+    }
+
+        .music-keyboard .music-key-active,
+        .music-keyboard .music-key:active {
+            background: #e6bd72;
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #a99b80;
+        }
+
+.music-puzzle button:disabled {
+    cursor: default;
+    opacity: .75;
+}
+
+.music-answer {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 24px 0;
+}
+
+    .music-answer span {
+        width: clamp(35px, 10vw, 52px);
+        height: clamp(42px, 12vw, 60px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff5df;
+        border: 2px solid #cba66b;
+        border-radius: 8px;
+        color: #28543e;
+        font-size: 26px;
+        font-weight: bold;
+    }
+
+.music-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+    .music-actions button {
+        background: transparent;
+        color: #fff5df;
+        border: 1px solid #cba66b;
+        border-radius: 10px;
+        padding: 10px 20px;
+        font-size: 16px;
+    }
+
+.music-puzzle button:focus-visible {
+    outline: 3px solid #e6bd72;
+    outline-offset: 3px;
+}
+
+/* DAY 08 - Individual notes and selectable letters */
+
+.music-note-label {
+    color: #fff5df;
+    font-size: 16px;
+    margin: 24px 0 12px;
+}
+
+.music-note-buttons {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+    margin: 12px auto;
+}
+
+    .music-note-buttons .music-single-note {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        min-width: 0;
+        padding: 12px 3px;
+        background: #34634b;
+        color: #fff5df;
+        border: 1px solid #cba66b;
+        border-radius: 10px;
+        font-size: clamp(12px, 3vw, 16px);
+        font-weight: bold;
+    }
+
+.music-single-note span {
+    font-size: 26px;
+    color: #e7c785;
+}
+
+.music-note-buttons .music-note-selected {
+    background: #e6bd72;
+    color: #28543e;
+    box-shadow: 0 0 12px rgba(230, 189, 114, .3);
+}
+
+.music-note-selected span {
+    color: #28543e;
+}
+
+.music-answer-label {
+    color: #fff5df;
+    font-size: 16px;
+    margin-top: 22px;
+}
+
+.music-answer-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+    .music-answer-slot small {
+        color: #e7c785;
+        font-size: 14px;
+    }
+
+    .music-answer-slot .music-letter-slot {
+        width: clamp(35px, 10vw, 52px);
+        height: clamp(42px, 12vw, 60px);
+        padding: 0;
+        background: #fff5df;
+        border: 2px solid #cba66b;
+        border-radius: 8px;
+        color: #28543e;
+        font-size: 26px;
+        font-weight: bold;
+    }
+
+    .music-answer-slot .music-slot-active {
+        background: #f5dda5;
+        border-color: #ffdb76;
+        box-shadow: 0 0 0 3px #cba66b, 0 0 15px rgba(255, 219, 118, .4);
+    }
+
+.music-answer {
+    gap: 10px;
+    margin: 16px 0 24px;
+}
+/* LUMI - Lost star collection */
+
+.lumi-star-collection {
+    text-align: center;
+    margin: 18px auto;
+    padding: 12px;
+    color: #e6c17c;
+}
+
+.lumi-star-label {
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.lumi-star-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    font-size: 42px;
+    margin: 8px 0;
+}
+
+.star-found {
+    color: #ffda76;
+    text-shadow: 0 0 12px #ffc34d, 0 0 25px #ffc34d66;
+}
+
+.star-missing {
+    color: #9aa8b2;
+    opacity: .7;
+}
+
+/* Continue the adventure button */
+
+#music-continue-adventure {
+    display: block;
+    margin: 30px auto 8px;
+    padding: 15px 24px;
+    border: 2px solid #f6d58b;
+    border-radius: 30px;
+    background: linear-gradient( 135deg, #fff0b8, #d3a34c );
+    color: #3d2d14;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 18px #e6bd7244;
+}
+
+/* Full-screen star discovery */
+
+#lumi-star-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient( ellipse at center, #284e60, #081524 75% );
+    color: #ffe4a0;
+    animation: lumiOverlayAppear .6s ease both;
+}
+
+.lumi-discovery-content {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 650px;
+    max-height: 95vh;
+    overflow-y: auto;
+    text-align: center;
+    padding: 15px;
+}
+
+.lumi-discovery-star {
+    width: min(65vw, 38vh, 350px);
+    margin: 0 auto;
+    filter: drop-shadow(0 0 35px #ffc64b);
+    animation: lumiStarAppear 2.5s ease both;
+}
+
+    .lumi-discovery-star svg {
+        display: block;
+        width: 100%;
+    }
+
+.lumi-star-glow {
+    position: absolute;
+    width: 95vmin;
+    height: 95vmin;
+    border-radius: 50%;
+    background: radial-gradient( circle, #ffd45d55, transparent 70% );
+    animation: lumiStarGlow 3s infinite alternate;
+}
+
+.lumi-star-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+    .lumi-star-particles span {
+        position: absolute;
+        color: #ffe4a0;
+        animation: lumiStarSparkle 2s infinite alternate;
+    }
+
+.lumi-discovery-message {
+    animation: lumiMessageAppear 3.5s ease both;
+}
+
+    .lumi-discovery-message h2 {
+        font-size: clamp(24px, 5vw, 42px);
+        color: #fff0b8;
+        text-shadow: 0 0 15px #ffca6655;
+        margin: 20px 0 5px;
+    }
+
+#lumi-star-continue {
+    background: linear-gradient( 135deg, #fff0b8, #d3a34c );
+    border: 1px solid #ffe4a0;
+    border-radius: 30px;
+    padding: 12px 35px;
+    color: #3d2d14;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Animation keyframes */
+
+@keyframes lumiOverlayAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes lumiStarAppear {
+    0% {
+        transform: scale(.02) rotate(-65deg);
+        opacity: 0;
+    }
+
+    45% {
+        transform: scale(1.25) rotate(8deg);
+        opacity: 1;
+    }
+
+    75%, 100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+@keyframes lumiStarGlow {
+    from {
+        transform: scale(.8);
+        opacity: .4;
+    }
+
+    to {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+@keyframes lumiStarSparkle {
+    0% {
+        opacity: 0;
+        transform: scale(.3);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+
+    100% {
+        opacity: .3;
+        transform: scale(.8);
+    }
+}
+
+@keyframes lumiMessageAppear {
+    0%, 55% {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #lumi-star-overlay,
+    .lumi-discovery-star,
+    .lumi-discovery-message,
+    .lumi-star-glow,
+    .lumi-star-particles span {
+        animation: none;
+    }
+}

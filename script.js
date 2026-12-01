@@ -276,7 +276,7 @@ function soundButton() {
 function welcome() { const t = tr[lang]; return `<main class="welcome-page">${snow()}<div class="snow-fall" aria-hidden="true">✧ ❄ ✦ ❄ ✧</div><div class="welcome-panel"><div class="brand">✦ ${esc(t.title)} ✦</div>${elf('big')}<h1>${t.hello}</h1><p>${t.welcome}</p><label for="name-input">${t.enter}</label><input id="name-input" maxlength="28" autocomplete="nickname" placeholder="${t.placeholder}" value="${esc(name)}" /><small>${t.nameNote}</small>${countdown()}<div class="welcome-actions"><button id="begin" class="gold-button">${t.begin} ✨</button><button id="peek-calendar" class="text-button">${lang === 'de' ? 'Möchtest du schon mal lunsen? 👀' : 'Want a little sneak peek? 👀'}</button></div><button id="language" class="language-button">${t.language}</button>${soundButton()}</div></main>`; }
 function film() { const t = tr[lang]; const person = esc(name || t.noName); return `<main class="film-page"><section class="film-panel"><video id="lumi-film" controls playsinline autoplay preload="auto" aria-label="${t.filmTitle}"><source src="${base}cinematics/lumi-${lang}.mp4" type="video/mp4" /></video><button id="finish-film" class="film-skip-button">${t.skipFilm}</button></section></main>`; }
 function calendar() {
-    const t = tr[lang]; return `<main class="calendar-page">${snow()}<header class="topbar"><div class="brand">✦ ${esc(t.title)} ✦</div><div class="top-actions">${soundButton()}<button id="language">${t.language}</button><button id="replay-film">${t.replayFilm}</button><button id="replay">${t.replay}</button></div></header><section class="calendar-heading">${elf()}<div><p class="eyebrow">✧ ${esc(name || t.noName)} ✧</p><h1>${t.calendar}</h1><p>${t.doors}</p></div></section>${peeking ? `<div class="peek-banner">${lang === 'de' ? 'Psst … nur mal lunsen! Die Türchen öffnen sich im Dezember.' : 'Psst … just a sneak peek! The doors open in December.'} <button id="back-to-countdown">${lang === 'de' ? 'Zurück zum Countdown' : 'Back to countdown'}</button></div>` : ''}${leaderboard()}<div class="doors">${Array.from({ length: 24 }, (_, i) => { const d = i + 1, enabled = available(d); return `<button class="door ${enabled ? '' : 'locked'} ${sent.has(d) ? 'sent' : ''}" data-day="${d}" ${enabled ? '' : 'disabled'} aria-label="${t.door} ${d}"><span class="door-face"><span class="door-ornament">✦</span><strong>${d}</strong><span class="door-bottom">${sent.has(d) ? '♥' : enabled ? '✧' : '❄'}</span><span class="door-knob"></span></span></button>`; }).join('')}</div>
+    const t = tr[lang]; return `<main class="calendar-page">${snow()}<header class="topbar"><div class="brand">✦ ${esc(t.title)} ✦</div><div class="top-actions">${soundButton()}<button id="language">${t.language}</button><button id="replay-film">${t.replayFilm}</button><button id="replay">${t.replay}</button></div></header><section class="calendar-heading">${elf()}<div><p class="eyebrow">✧ ${esc(name || t.noName)} ✧</p><h1>${t.calendar}</h1><p>${t.doors}</p></div></section>${peeking ? `<div class="peek-banner">${lang === 'de' ? 'Psst … nur mal lunsen! Die Türchen öffnen sich im Dezember.' : 'Psst … just a sneak peek! The doors open in December.'} <button id="back-to-countdown">${lang === 'de' ? 'Zurück zum Countdown' : 'Back to countdown'}</button></div>` : ''}${window.LUMI_STARS?.collection(lang) || ''}${leaderboard()}<div class="doors">${Array.from({ length: 24 }, (_, i) => { const d = i + 1, enabled = available(d); return `<button class="door ${enabled ? '' : 'locked'} ${sent.has(d) ? 'sent' : ''}" data-day="${d}" ${enabled ? '' : 'disabled'} aria-label="${t.door} ${d}"><span class="door-face"><span class="door-ornament">✦</span><strong>${d}</strong><span class="door-bottom">${sent.has(d) ? '♥' : enabled ? '✧' : '❄'}</span><span class="door-knob"></span></span></button>`; }).join('')}</div>
 
 <div class="calendar-footer">
   ${EDITOR_MODE ? `<label><input id="preview" type="checkbox" ${preview ? 'checked' : ''}/> ${t.preview}</label>` : ''}
@@ -346,8 +346,26 @@ const RIDDLE_TEXT = {
             'Hilf dem Nikolaus, seine Lichterkette zum Leuchten zu bringen!\n\nDie Zahlen am Rand geben an, wie viele Gl\u00fchbirnen in der jeweiligen Zeile und Spalte leuchten sollen.\n\nZwei leuchtende Gl\u00fchbirnen d\u00fcrfen weder waagerecht noch senkrecht direkt nebeneinanderliegen. Diagonal d\u00fcrfen sie sich jedoch ber\u00fchren.\n\nHast du alle leuchtenden Gl\u00fchbirnen gefunden? Dann betrachte das Muster aus leuchtenden und ausgeschalteten Gl\u00fchbirnen in den einzelnen Zeilen genauer.\n\nWelche Botschaft verbirgt sich darin?\n\nSchicke deine L\u00f6sung an Ines!'
         ]
     },
-    7: { en: ['Lumi’s Paper Disaster', 'Oh no! Lumi cut everything into pieces. Help put them back together. What do you find?'], de: ['Lumis Papierschlamassel', 'Oh nein! Lumi hat alles zerschnitten. Hilf ihr, die Teile wieder zusammenzusetzen. Was entdeckst du?'] },
-    8: { en: ['Sudoku', 'Complete the Sudoku using the clues in the grid.'], de: ['Sudoku', 'Vervollständige das Sudoku mithilfe der vorgegebenen Zahlen.'] },
+    7: {
+        en: [
+            'The Mysterious Note',
+            'Take a closer look at the note.\n\nSend your answer to Ines!'
+        ],
+        de: [
+            'Der geheimnisvolle Zettel',
+            'Schau dir den Zettel genauer an.\n\nSchicke deine L\u00f6sung an Ines!'
+        ]
+    },
+    8: {
+        en: [
+            'The Magical Piano',
+            'Listen carefully to the mysterious melody.\n\nYou can also listen to each note individually. Find the matching keys on the magical piano.\n\nA secret word is hidden behind the correct notes.\n\nWhat is the secret word?\n\nSend your answer to Ines!'
+        ],
+        de: [
+            'Das magische Klavier',
+            'H\u00f6r dir die geheimnisvolle Melodie aufmerksam an.\n\nDu kannst dir auch jeden Ton einzeln anh\u00f6ren. Finde die passenden Tasten auf dem magischen Klavier.\n\nHinter den richtigen T\u00f6nen verbirgt sich ein geheimes Wort.\n\nWelches Wort wird gesucht?\n\nSchicke deine L\u00f6sung an Ines!'
+        ]
+    },
     9: { en: ['A Puzzle in the Instructions', 'The instructions on your puzzle are part of the riddle. Read them carefully.'], de: ['Ein Rätsel in der Anleitung', 'Die Anweisungen auf deinem Rätsel gehören zur Aufgabe. Lies sie aufmerksam.'] },
 };
 function riddleCopy(day) { return RIDDLE_TEXT[day]?.[lang] || (lang === 'de' ? ['Dein Rätsel', 'Sieh dir das Rätsel genau an und finde die Lösung.'] : ['Your Riddle', 'Study the puzzle carefully and find the answer.']); }
@@ -368,11 +386,51 @@ function startBackgroundMusic() {
         void backgroundMusic.play().catch(() => { });
 }
 function modal() {
+    if (active === 8 && riddleOpen) {
+        const de = lang === 'de';
+
+        return `
+            <div class="modal-backdrop riddle-view music-view"
+                 id="modal-backdrop">
+
+                <section class="modal-card"
+                         role="dialog"
+                         aria-modal="true">
+
+                    <button class="close" id="close-modal">
+                        &times;
+                    </button>
+
+                    <div class="paper-tools">
+                        <button id="back-to-story" type="button">
+                            &larr; ${de
+                ? 'Zu Lumis Geschichte'
+                : 'Back to Lumi'}
+                        </button>
+                        <span>&#10022; ${de ? 'Tag' : 'Day'} 08 &#10022;</span>
+                    </div>
+
+                    <div class="music-heading">
+                        <h2>${esc(riddleCopy(8)[0])}</h2>
+                        <p>${esc(riddleCopy(8)[1])}</p>
+                    </div>
+
+                    ${window.LUMI_MUSIC.html(lang)}
+
+                </section>
+            </div>
+        `;
+    }
     if (!active)
         return ''; const t = tr[lang]; const pad = String(active).padStart(2, '0'); return `<div class="modal-backdrop ${riddleOpen ? 'riddle-view' + (puzzleOnly ? ' puzzle-only' : '') : 'story-view'}" id="modal-backdrop"><section class="modal-card" role="dialog" aria-modal="true" aria-label="${t.door} ${active}"><button class="close" id="close-modal" aria-label="${t.close}">×</button>${riddleOpen ? `<div class="paper-tools"><button id="back-to-story" type="button">← ${lang === 'de' ? 'Zu Lumis Geschichte' : 'Back to Lumi'}</button><span>✦ ${t.day} ${pad} ✦</span><button class="mobile-instructions-button" id="show-instructions">${lang === 'de' ? 'Anleitung' : 'Instructions'}</button><button id="print">🖨 ${t.print}</button></div><p class="rotate-hint">↻ ${lang === 'de' ? 'Drehe dein Handy ins Querformat, um das Rätsel größer zu sehen.' : 'Turn your phone sideways for a larger puzzle.'}</p><div class="riddle-sheet" id="a4-paper"><div class="riddle-sheet-header"><span class="riddle-day">✦ ${t.day} ${pad} ✦</span><h2>${esc(riddleCopy(active)[0])}</h2><p>${esc(riddleCopy(active)[1])}</p></div><button class="mobile-puzzle-button" id="show-puzzle">${lang === 'de' ? 'Rätsel groß öffnen' : 'Open full-size puzzle'} ↗</button><div class="riddle-sheet-art"><img id="riddle-image" alt="${t.day} ${active}" src="${base}riddles/day-${pad}-${lang}.png" /><div class="a4-placeholder" id="a4-placeholder"><span>${t.riddle}</span></div></div></div><p class="modal-hint">${t.hint}</p>` : `<div class="door-modal-heading"><span class="eyebrow">✦ ${t.door} ${pad} ✦</span>${storyContent()}</div><button class="gold-button open-riddle" id="open-riddle">${window.LUMI_STORIES?.[active] && storyStep < window.LUMI_STORIES[active][lang].steps.length - 1 ? (lang === 'de' ? 'Geschichte überspringen · Zum Rätsel' : 'Skip story · Open puzzle') : t.open} ✧</button><button class="story-back" id="back-to-calendar">← ${t.back}</button><label class="send-row"><input id="send" type="checkbox" ${sent.has(active) ? 'checked' : ''}/><span>${lang === 'de' ? 'Rätsel gelöst und Lösung abgeschickt' : 'Puzzle solved and answer sent'}</span></label><div class="send-celebration ${sent.has(active) ? 'show' : ''}" id="send-celebration"><span class="sparkles">✧ ✦ ✧</span><strong>${t.sent}</strong><small>${t.sentNote}</small></div>`}</section></div>`;
 }
-function render() { stopDialogue(); document.documentElement.lang = lang; document.body.classList.toggle('modal-open', !!active); root.innerHTML = (cinematic ? film() : !welcomed ? welcome() : calendar()) + modal(); syncBackgroundMusic(); bind(); runStory(); }
+function render() {
+    window.LUMI_MUSIC.stop();
+    stopDialogue();
+    document.documentElement.lang = lang; document.body.classList.toggle('modal-open', !!active); root.innerHTML = (cinematic ? film() : !welcomed ? welcome() : calendar()) + modal(); syncBackgroundMusic(); bind(); runStory();
+}
 function bind() {
+    window.LUMI_MUSIC.bind(lang);
     document.querySelector('#peek-calendar')?.addEventListener('click', () => {
         name = (document.querySelector('#name-input')?.value || name).trim();
         if (name) localStorage.setItem('winter-player-name', name);
