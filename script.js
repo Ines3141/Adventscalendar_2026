@@ -197,10 +197,9 @@ const esc = (v) => v.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>':
 
 function available(day) {
     const now = new Date();
-    return preview || (
-        now.getMonth() === 11 &&
-        now.getDate() >= day
-    );
+    return preview ||
+        (name.trim() === 'Zwiebel' && day === 1) ||
+        (now.getMonth() === 11 && now.getDate() >= day);
 }
 
 // Secret testing command for Lumi's creator
