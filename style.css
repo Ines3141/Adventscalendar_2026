@@ -2259,3 +2259,48 @@ button {
         display: none !important;
     }
 }
+/* Day 4 - dramatic crashing sound */
+
+.story-bang {
+    align-self: center;
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+    margin: 20px 0;
+}
+
+    .story-bang p {
+        font-size: clamp(38px, 8vw, 64px);
+        font-weight: 900;
+        font-style: italic;
+        letter-spacing: 4px;
+        color: #b52e24;
+        text-align: center;
+        background: none;
+        border: none;
+        text-shadow: 2px 3px 0 #e8bd61;
+        animation: lumi-bang-pop 0.45s ease-out;
+    }
+
+@keyframes lumi-bang-pop {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.15) rotate(-4deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .story-bang p {
+        animation: none;
+    }
+}

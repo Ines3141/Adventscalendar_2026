@@ -87,3 +87,28 @@ window.LUMI_STORIES[3] = {
         ]
     }
 };
+window.LUMI_STORIES[4] = {
+    image: 'images/story/day-04.png',
+    de: {
+        title: 'In der Falle',
+        steps: [
+            { text: 'Kurz nachdem Lumi den Tee getrunken hatte, wurde ihr ein wenig schummrig.' },
+            { speaker: 'narrator', effect: 'bang', text: 'PENG!', audio: 'day-04-bang.m4a' },
+            { text: 'Mit einem lauten Krachen fiel die T\u00fcr des Fuchsbaus zu. Ein gro\u00dfes Schloss verriegelte den Ausgang.' },
+            { text: '{name} hatte den Tee zum Gl\u00fcck nicht anger\u00fchrt.' },
+            { text: 'Sofort sprang {name} zur T\u00fcr und versuchte, das Schloss zu entriegeln. Doch der komplizierte Mechanismus stellte sich als echtes R\u00e4tsel heraus.' },
+            { text: 'Jetzt braucht {name} dringend deine Hilfe!' }
+        ]
+    },
+    en: {
+        title: 'Trapped',
+        steps: [
+            { text: 'Shortly after drinking the tea, Lumi began to feel a little dizzy.' },
+            { speaker: 'narrator', effect: 'bang', text: 'BANG!', audio: 'day-04-bang.m4a' },
+            { text: 'With a loud crash, the door of the fox den slammed shut. A large lock sealed the exit.' },
+            { text: 'Luckily, {name} had not touched the tea.' },
+            { text: '{name} immediately rushed to the door and tried to unlock it. But the complicated mechanism turned out to be quite a puzzle.' },
+            { text: 'Now {name} desperately needs your help!' }
+        ]
+    }
+};

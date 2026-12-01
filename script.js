@@ -138,6 +138,25 @@ function runStory() {
         const line = document.createElement('div');
         const speaker = step.speaker || (step.audio ? 'lumi' : 'narrator');
         line.className = 'story-entry story-' + speaker;
+        if (step.effect === 'bang') {
+            line.classList.add('story-bang');
+
+            const card = document.querySelector('.modal-card');
+
+            if (card && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                card.animate([
+                    { transform: 'translateX(0)' },
+                    { transform: 'translateX(-7px)' },
+                    { transform: 'translateX(7px)' },
+                    { transform: 'translateX(-5px)' },
+                    { transform: 'translateX(5px)' },
+                    { transform: 'translateX(0)' }
+                ], {
+                    duration: 450,
+                    easing: 'ease-out'
+                });
+            }
+        }
         if (speaker !== 'narrator') {
             const label = document.createElement('small');
             label.textContent = speaker === 'lumi'
@@ -295,8 +314,16 @@ const RIDDLE_TEXT = {
             'Der Fuchs serviert verschiedene Leckereien. Was haben sie alle gemeinsam?\n\nSchicke deine L\u00f6sung an Ines!'
         ]
     },
-    4: { en: ['One Left Behind', 'Find all matching pairs. One item has no partner. Which is it?'], de: ['Eines bleibt übrig', 'Finde alle zusammengehörenden Paare. Ein Element hat keinen Partner. Welches?'] },
-    5: { en: ['Snowflake Nonogram', 'Use the row and column numbers to fill consecutive groups of squares; separate groups by at least one empty square. Bright snowflakes stand out against the dark grid. What letter appears?'], de: ['Schneeflocken-Nonogramm', 'Fülle anhand der Zeilen- und Spaltenzahlen zusammenhängende Felder aus; zwischen Gruppen bleibt mindestens ein Feld frei. Helle Schneeflocken leuchten auf dunklem Grund. Welcher Buchstabe entsteht?'] },
+    4: {
+        en: [
+            'The Mysterious Lock',
+            'Help unlock the mysterious lock!\n\nThe first gear sets the entire mechanism in motion.\n\nIn which direction does the marked gear at the end rotate - clockwise or counterclockwise?\n\nSend your answer to Ines!'
+        ],
+        de: [
+            'Das geheimnisvolle Schloss',
+            'Hilf dabei, das geheimnisvolle Schloss zu entriegeln!\n\nDas erste Zahnrad setzt den gesamten Mechanismus in Bewegung.\n\nIn welche Richtung dreht sich das markierte Zahnrad am Ende - im Uhrzeigersinn oder gegen den Uhrzeigersinn?\n\nSchicke deine L\u00f6sung an Ines!'
+        ]
+    },    5: { en: ['Snowflake Nonogram', 'Use the row and column numbers to fill consecutive groups of squares; separate groups by at least one empty square. Bright snowflakes stand out against the dark grid. What letter appears?'], de: ['Schneeflocken-Nonogramm', 'Fülle anhand der Zeilen- und Spaltenzahlen zusammenhängende Felder aus; zwischen Gruppen bleibt mindestens ein Feld frei. Helle Schneeflocken leuchten auf dunklem Grund. Welcher Buchstabe entsteht?'] },
     6: { en: ['The Last Gear', 'In which direction does the final gear turn?'], de: ['Das letzte Zahnrad', 'In welche Richtung dreht sich das letzte Zahnrad?'] },
     7: { en: ['Lumi’s Paper Disaster', 'Oh no! Lumi cut everything into pieces. Help put them back together. What do you find?'], de: ['Lumis Papierschlamassel', 'Oh nein! Lumi hat alles zerschnitten. Hilf ihr, die Teile wieder zusammenzusetzen. Was entdeckst du?'] },
     8: { en: ['Sudoku', 'Complete the Sudoku using the clues in the grid.'], de: ['Sudoku', 'Vervollständige das Sudoku mithilfe der vorgegebenen Zahlen.'] },
