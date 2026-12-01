@@ -207,7 +207,7 @@ function countdown() {
 function leaderboard() { const de = lang === 'de'; return `<section class="leaderboard" id="leaderboard"><div class="leaderboard-heading"><div><span class="eyebrow">✦ ${de ? 'STERNENRANGLISTE' : 'STAR RANKINGS'} ✦</span><h2>🏆 ${de ? 'Lumis Sternen-Champions' : 'Lumi’s Star Champions'}</h2></div><button id="toggle-leaderboard" aria-expanded="${leaderboardOpen}">${leaderboardOpen ? (de ? 'Weniger' : 'Less') : (de ? 'Rangliste ansehen' : 'View rankings')} ${leaderboardOpen ? '⌃' : '⌄'}</button></div><p>${de ? 'Schick Ines deine Antwort. Die Rangliste wird von Hand aktualisiert.' : 'Send Ines your answer. The leaderboard is updated manually.'}</p>${leaderboardOpen ? `<div class="leaderboard-list">${leaders.length ? leaders.map((entry, i) => `<div class="leaderboard-entry"><span class="leaderboard-rank">${['🥇', '🥈', '🥉'][i] || '#' + (i + 1)}</span><strong>${esc(entry.name)}</strong><span>⭐ ${entry.stars}</span></div>`).join('') : `<div class="leaderboard-empty">${de ? 'Noch keine Champions! Sei dabei und sichere dir deinen Platz.' : 'No champions yet! Join in and claim your place.'}</div>`}</div>` : ''}</section>`; }
 function loadLeaderboard() {
     leaders = (window.LUMI_LEADERBOARD || [])
-        .filter(x => x && typeof x.name === 'string' && Number.isInteger(x.stars) && x.stars >= 0 && x.stars <= 24)
+        .filter(x => x && typeof x.name === 'string' && Number.isFinite(x.stars) && x.stars >= 0 && x.stars <= 72)
         .map(x => ({ name: x.name.slice(0, 28), stars: x.stars }))
         .sort((a, b) => b.stars - a.stars).slice(0, 50);
 }
