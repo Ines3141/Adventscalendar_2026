@@ -112,3 +112,36 @@ window.LUMI_STORIES[4] = {
         ]
     }
 };
+window.LUMI_STORIES[5] = {
+    image: 'images/story/day-05.png',
+    de: {
+        title: 'Eine wackelige Angelegenheit',
+        steps: [
+            { speaker: 'lumi', text: 'Zum Gl\u00fcck hast du den Tee nicht getrunken!', audio: 'day-05-de-01.m4a' },
+            { text: 'Zu ihrer \u00dcberraschung musste {name} schmunzeln.' },
+            { speaker: 'guest', text: 'Ich kenne ihn. Er ist ein alter Scherzkeks! Auf seinen Schwindelminzentee bin ich schon einmal hereingefallen. Keine Sorge, der Zauber l\u00e4sst gleich nach!', audio: 'day-05-de-02.m4a' },
+            { text: 'Lumi konnte nur den Kopf sch\u00fctteln.' },
+            { text: 'Gerade als die beiden den Fuchsbau verlie\u00dfen, ert\u00f6nte hinter ihnen die Stimme von Herrn Fuchs.' },
+            { speaker: 'fox', text: 'Heiiii! Vergesst den Kuchen nicht! Vielleicht sehen wir uns ja bald wieder! Ach, \u00fcbrigens ... ich habe tats\u00e4chlich etwas vom Himmel fallen sehen. Es ist auf der anderen Seite der Br\u00fccke gelandet!', audio: 'day-05-de-03.m4a' },
+            { text: 'Wenig sp\u00e4ter standen Lumi und {name} vor einem rei\u00dfenden Fluss.' },
+            { text: 'Doch von der Br\u00fccke waren nur noch wenige Teile \u00fcbrig.' },
+            { text: 'Wie sollten sie blo\u00df auf die andere Seite gelangen?' },
+            { text: 'Hilf den beiden, die Br\u00fccke wieder aufzubauen!' }
+        ]
+    },
+    en: {
+        title: 'A Shaky Situation',
+        steps: [
+            { speaker: 'lumi', text: "Good thing you didn't drink the tea!", audio: 'day-05-en-01.m4a' },
+            { text: 'To her surprise, {name} chuckled.' },
+            { speaker: 'guest', text: "I know him. He's quite the prankster! I've fallen for his Dizzy Mint tea before. Don't worry, the spell will wear off in a moment!", audio: 'day-05-en-02.m4a' },
+            { text: 'Lumi could only shake her head.' },
+            { text: "Just as the two were leaving the fox's den, they heard Mr. Fox calling after them." },
+            { speaker: 'fox', text: "Heeeey! Don't forget the cake! Perhaps we'll see each other again soon! Oh, by the way ... I actually saw something falling from the sky. It landed on the other side of the bridge!", audio: 'day-05-en-03.m4a' },
+            { text: 'A little later, Lumi and {name} stood before a raging river.' },
+            { text: 'But only a few pieces of the bridge remained.' },
+            { text: 'How were they going to get to the other side?' },
+            { text: 'Help them rebuild the bridge!' }
+        ]
+    }
+};

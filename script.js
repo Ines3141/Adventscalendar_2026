@@ -323,7 +323,17 @@ const RIDDLE_TEXT = {
             'Das geheimnisvolle Schloss',
             'Hilf dabei, das geheimnisvolle Schloss zu entriegeln!\n\nDas erste Zahnrad setzt den gesamten Mechanismus in Bewegung.\n\nIn welche Richtung dreht sich das markierte Zahnrad am Ende - im Uhrzeigersinn oder gegen den Uhrzeigersinn?\n\nSchicke deine L\u00f6sung an Ines!'
         ]
-    },    5: { en: ['Snowflake Nonogram', 'Use the row and column numbers to fill consecutive groups of squares; separate groups by at least one empty square. Bright snowflakes stand out against the dark grid. What letter appears?'], de: ['Schneeflocken-Nonogramm', 'Fülle anhand der Zeilen- und Spaltenzahlen zusammenhängende Felder aus; zwischen Gruppen bleibt mindestens ein Feld frei. Helle Schneeflocken leuchten auf dunklem Grund. Welcher Buchstabe entsteht?'] },
+    },
+    5: {
+        en: [
+            'The Broken Bridge',
+            'To repair the bridge, connect the matching pairs.\n\nWhat individual pieces can you discover on the bridges?\n\nPay special attention to their order!\n\nWhat can you recognise?\n\nSend your answer to Ines!'
+        ],
+        de: [
+            'Die kaputte Br\u00fccke',
+            'Um die Br\u00fccke zu reparieren, verbinde die passenden P\u00e4rchen.\n\nWelche Einzelteile kannst du auf den Br\u00fccken entdecken?\n\nAchte dabei besonders auf die Reihenfolge!\n\nWas kannst du erkennen?\n\nSchicke deine L\u00f6sung an Ines!'
+        ]
+    },
     6: { en: ['The Last Gear', 'In which direction does the final gear turn?'], de: ['Das letzte Zahnrad', 'In welche Richtung dreht sich das letzte Zahnrad?'] },
     7: { en: ['Lumi’s Paper Disaster', 'Oh no! Lumi cut everything into pieces. Help put them back together. What do you find?'], de: ['Lumis Papierschlamassel', 'Oh nein! Lumi hat alles zerschnitten. Hilf ihr, die Teile wieder zusammenzusetzen. Was entdeckst du?'] },
     8: { en: ['Sudoku', 'Complete the Sudoku using the clues in the grid.'], de: ['Sudoku', 'Vervollständige das Sudoku mithilfe der vorgegebenen Zahlen.'] },
