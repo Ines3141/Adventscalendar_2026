@@ -19,7 +19,8 @@ window.LUMI_LEADERBOARD = [
     { name: "Legolas", stars: 3 }, // Finn
     { name: "Alex:D", stars: 1.5 }, // Alex chemie
     { name: "Aang", stars: 3 }, // Rasmus
-    { name: "Elli", stars: 0 },
+    { name: "Elli", stars: 3 },
     { name: "Mimi", stars: 3 }, // Gudrun
     { name: "Isolde", stars: 3 }, // Isolde 
+    { name: "Giacomo", stars: 6 }, // Giacomo 
 ];
