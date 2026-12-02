@@ -216,3 +216,51 @@ window.LUMI_STORIES[8] = {
         ]
     }
 };
+window.LUMI_STORIES[9] = {
+    image: 'images/story/day-09.png',
+    de: {
+        title: 'Eine wohlverdiente Pause',
+        steps: [
+            { text: 'Lumi strahlte \u00fcber beide Ohren. Sie hatten tats\u00e4chlich den ersten Stern gefunden!' },
+            { speaker: 'lumi', text: 'Das m\u00fcssen wir ein bisschen feiern! Wir haben uns eine Pause verdient! Ich habe ein tolles R\u00e4tselbuch dabei!', audio: 'day-09-de-01.m4a' },
+            { text: '{name} schaute Lumi verwirrt an. Eigentlich sollten sie doch so schnell wie m\u00f6glich die beiden anderen Sterne finden.' },
+            { text: 'Doch Lumi hatte es sich bereits gem\u00fctlich gemacht und war ganz in ihr R\u00e4tselbuch vertieft.' },
+            { text: 'Da blieb {name} wohl nichts anderes \u00fcbrig, als mitzur\u00e4tseln.' }
+        ]
+    },
+    en: {
+        title: 'A Well-Deserved Break',
+        steps: [
+            { text: 'Lumi was beaming from ear to ear. They had actually found the first star!' },
+            { speaker: 'lumi', text: "We have to celebrate a little! We've earned a break! I've brought a wonderful puzzle book!", audio: 'day-09-en-01.m4a' },
+            { text: '{name} looked at Lumi in confusion. Surely they should find the other two stars as quickly as possible.' },
+            { text: 'But Lumi had already made herself comfortable and was completely absorbed in her puzzle book.' },
+            { text: 'It seemed {name} had little choice but to join in.' }
+        ]
+    }
+};
+window.LUMI_STORIES[10] = {
+    image: 'images/story/day-10.png',
+    de: {
+        title: 'Nur noch ein R\u00e4tsel!',
+        steps: [
+            { text: 'Zufrieden betrachtete Lumi das fertig gel\u00f6ste Sudoku.' },
+            { speaker: 'guest', text: '\u00c4hm, \u00e4hm \u2026 sehr sch\u00f6n! K\u00f6nnen wir jetzt weitergehen?', audio: 'day-10-de-01.m4a' },
+            { text: 'Lumi wollte gerade das Buch zuklappen, als ihr Blick auf das n\u00e4chste R\u00e4tsel fiel.' },
+            { text: 'Pl\u00f6tzlich rief sie begeistert:' },
+            { speaker: 'lumi', text: 'Ohhh!!! Das sind meine Lieblingsr\u00e4tsel! Das muss ich dir zeigen!', audio: 'day-10-de-02.m4a' },
+            { text: '{name} sch\u00fcttelte den Kopf. Es gab wohl kein Entkommen mehr!' }
+        ]
+    },
+    en: {
+        title: 'Just One More Puzzle!',
+        steps: [
+            { text: 'Lumi looked proudly at the completed Sudoku.' },
+            { speaker: 'guest', text: 'Ahem, ahem ... very nice! Can we continue now?', audio: 'day-10-en-01.m4a' },
+            { text: 'Lumi was just about to close the book when the next puzzle caught her eye.' },
+            { text: 'Suddenly, she exclaimed excitedly:' },
+            { speaker: 'lumi', text: 'Ohhh!!! These are my favourite puzzles! I have to show you!', audio: 'day-10-en-02.m4a' },
+            { text: '{name} shook his head. There was no escape!' }
+        ]
+    }
+};

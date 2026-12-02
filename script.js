@@ -366,7 +366,26 @@ const RIDDLE_TEXT = {
             'H\u00f6r dir die geheimnisvolle Melodie aufmerksam an.\n\nDu kannst dir auch jeden Ton einzeln anh\u00f6ren. Finde die passenden Tasten auf dem magischen Klavier.\n\nHinter den richtigen T\u00f6nen verbirgt sich ein geheimes Wort.\n\nWelches Wort wird gesucht?\n\nSchicke deine L\u00f6sung an Ines!'
         ]
     },
-    9: { en: ['A Puzzle in the Instructions', 'The instructions on your puzzle are part of the riddle. Read them carefully.'], de: ['Ein Rätsel in der Anleitung', 'Die Anweisungen auf deinem Rätsel gehören zur Aufgabe. Lies sie aufmerksam.'] },
+    9: {
+        en: [
+            'Christmas Sudoku',
+            'Lumi is solving a Christmas Sudoku! Help her find the missing symbols in the circles.\n\nSend your answer to Ines!'
+        ],
+        de: [
+            'Weihnachts-Sudoku',
+            'Lumi l\u00f6st ein Weihnachts-Sudoku! Hilf ihr dabei und finde die fehlenden Symbole in den Kreisen.\n\nSchicke deine L\u00f6sung an Ines!'
+        ]
+    },
+    10: {
+        en: [
+            "Lumi's Favourite Puzzles",
+            'Time for some maths! Find the pattern and work out the missing number.\n\nSend your answer to Ines!'
+        ],
+        de: [
+            'Lumis Lieblingsr\u00e4tsel',
+            'Jetzt wird gerechnet! Erkenne das Muster und finde die fehlende Zahl.\n\nSchicke deine L\u00f6sung an Ines!'
+        ]
+    },
 };
 function riddleCopy(day) { return RIDDLE_TEXT[day]?.[lang] || (lang === 'de' ? ['Dein Rätsel', 'Sieh dir das Rätsel genau an und finde die Lösung.'] : ['Your Riddle', 'Study the puzzle carefully and find the answer.']); }
 const backgroundMusic = new Audio(`${base}audio/intro-clarinet.mp3`);
