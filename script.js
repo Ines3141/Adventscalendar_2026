@@ -386,6 +386,16 @@ const RIDDLE_TEXT = {
             'Jetzt wird gerechnet! Erkenne das Muster und finde die fehlende Zahl.\n\nSchicke deine L\u00f6sung an Ines!'
         ]
     },
+    16: {
+        en: [
+            'The Mysterious Phone',
+            'Dial the correct number and press the green button.'
+        ],
+        de: [
+            'Das geheimnisvolle Telefon',
+            'W\u00e4hle die richtige Nummer und dr\u00fccke die gr\u00fcne Taste.'
+        ]
+    },
 };
 function riddleCopy(day) { return RIDDLE_TEXT[day]?.[lang] || (lang === 'de' ? ['Dein Rätsel', 'Sieh dir das Rätsel genau an und finde die Lösung.'] : ['Your Riddle', 'Study the puzzle carefully and find the answer.']); }
 const backgroundMusic = new Audio(`${base}audio/intro-clarinet.mp3`);
@@ -404,7 +414,45 @@ function startBackgroundMusic() {
     if (!cinematic && !riddleOpen && !dialogue && musicEnabled && backgroundMusic.paused)
         void backgroundMusic.play().catch(() => { });
 }
-function modal() {
+function modal() {       
+    if (active === 16 && riddleOpen) {
+        const de = lang === 'de';
+
+        return `
+            <div class="modal-backdrop riddle-view music-view"
+                 id="modal-backdrop">
+
+                <section class="modal-card"
+                         role="dialog"
+                         aria-modal="true">
+
+                    <button class="close" id="close-modal">
+                        &times;
+                    </button>
+
+                    <div class="paper-tools">
+                        <button id="back-to-story" type="button">
+                            &larr; ${de
+                ? 'Zu Lumis Geschichte'
+                : 'Back to Lumi'}
+                        </button>
+
+                        <span>
+                            &#10022; ${de ? 'Tag' : 'Day'} 16 &#10022;
+                        </span>
+                    </div>
+
+                    <div class="music-heading">
+                        <h2>${esc(riddleCopy(16)[0])}</h2>
+                        <p>${esc(riddleCopy(16)[1])}</p>
+                    </div>
+
+                    ${window.LUMI_PHONE.html(lang)}
+
+                </section>
+            </div>
+        `;
+    }
     if (active === 8 && riddleOpen) {
         const de = lang === 'de';
 
@@ -444,11 +492,13 @@ function modal() {
         return ''; const t = tr[lang]; const pad = String(active).padStart(2, '0'); return `<div class="modal-backdrop ${riddleOpen ? 'riddle-view' + (puzzleOnly ? ' puzzle-only' : '') : 'story-view'}" id="modal-backdrop"><section class="modal-card" role="dialog" aria-modal="true" aria-label="${t.door} ${active}"><button class="close" id="close-modal" aria-label="${t.close}">×</button>${riddleOpen ? `<div class="paper-tools"><button id="back-to-story" type="button">← ${lang === 'de' ? 'Zu Lumis Geschichte' : 'Back to Lumi'}</button><span>✦ ${t.day} ${pad} ✦</span><button class="mobile-instructions-button" id="show-instructions">${lang === 'de' ? 'Anleitung' : 'Instructions'}</button><button id="print">🖨 ${t.print}</button></div><p class="rotate-hint">↻ ${lang === 'de' ? 'Drehe dein Handy ins Querformat, um das Rätsel größer zu sehen.' : 'Turn your phone sideways for a larger puzzle.'}</p><div class="riddle-sheet" id="a4-paper"><div class="riddle-sheet-header"><span class="riddle-day">✦ ${t.day} ${pad} ✦</span><h2>${esc(riddleCopy(active)[0])}</h2><p>${esc(riddleCopy(active)[1])}</p></div><button class="mobile-puzzle-button" id="show-puzzle">${lang === 'de' ? 'Rätsel groß öffnen' : 'Open full-size puzzle'} ↗</button><div class="riddle-sheet-art"><img id="riddle-image" alt="${t.day} ${active}" src="${base}riddles/day-${pad}-${lang}.png" /><div class="a4-placeholder" id="a4-placeholder"><span>${t.riddle}</span></div></div></div><p class="modal-hint">${t.hint}</p>` : `<div class="door-modal-heading"><span class="eyebrow">✦ ${t.door} ${pad} ✦</span>${storyContent()}</div><button class="gold-button open-riddle" id="open-riddle">${window.LUMI_STORIES?.[active] && storyStep < window.LUMI_STORIES[active][lang].steps.length - 1 ? (lang === 'de' ? 'Geschichte überspringen · Zum Rätsel' : 'Skip story · Open puzzle') : t.open} ✧</button><button class="story-back" id="back-to-calendar">← ${t.back}</button><label class="send-row"><input id="send" type="checkbox" ${sent.has(active) ? 'checked' : ''}/><span>${lang === 'de' ? 'Rätsel gelöst und Lösung abgeschickt' : 'Puzzle solved and answer sent'}</span></label><div class="send-celebration ${sent.has(active) ? 'show' : ''}" id="send-celebration"><span class="sparkles">✧ ✦ ✧</span><strong>${t.sent}</strong><small>${t.sentNote}</small></div>`}</section></div>`;
 }
 function render() {
+    window.LUMI_PHONE?.stop();
     window.LUMI_MUSIC.stop();
     stopDialogue();
     document.documentElement.lang = lang; document.body.classList.toggle('modal-open', !!active); root.innerHTML = (cinematic ? film() : !welcomed ? welcome() : calendar()) + modal(); syncBackgroundMusic(); bind(); runStory();
 }
 function bind() {
+    window.LUMI_PHONE?.bind(lang);
     window.LUMI_MUSIC.bind(lang);
     document.querySelector('#peek-calendar')?.addEventListener('click', () => {
         name = (document.querySelector('#name-input')?.value || name).trim();

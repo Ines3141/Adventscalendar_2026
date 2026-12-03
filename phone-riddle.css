@@ -1,0 +1,105 @@
+#lumi-phone-puzzle {
+    max-width: 460px;
+    margin: 20px auto;
+    text-align: center;
+    color: #f5e6c8;
+}
+
+.lp-message {
+    background: #eee5cf;
+    color: #302e25;
+    padding: 14px;
+    border-radius: 12px;
+    margin: 0 auto 18px;
+}
+
+#lp-code {
+    white-space: pre-line;
+    min-height: 3em;
+    font: bold clamp(17px,4vw,24px)/1.5 monospace;
+    overflow-wrap: anywhere;
+}
+
+.lp-phone {
+    box-sizing: border-box;
+    width: min(100%,290px);
+    margin: auto;
+    padding: 18px;
+    background: #222426;
+    border: 3px solid #444;
+    border-radius: 32px;
+    box-shadow: 0 8px 22px #0006;
+}
+
+.lp-speaker {
+    width: 48px;
+    height: 5px;
+    background: #777;
+    border-radius: 8px;
+    margin: 0 auto 14px;
+}
+
+.lp-screen {
+    background: #b8c9a4;
+    color: #263820;
+    min-height: 90px;
+    padding: 12px;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+#lp-digits {
+    font: bold 22px monospace;
+    min-height: 30px;
+}
+
+#lp-status {
+    display: block;
+    color: #263820;
+    min-height: 2em;
+}
+
+.lp-keys {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 7px;
+    margin-top: 14px;
+}
+
+#lumi-phone-puzzle .lp-keys button {
+    background: #353839;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 10px;
+    min-height: 53px;
+    font: bold 24px/1.1 Arial,sans-serif;
+    padding: 6px;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+    #lumi-phone-puzzle .lp-keys button small {
+        display: block;
+        font: 11px Arial,sans-serif;
+        min-height: 12px;
+    }
+
+    #lumi-phone-puzzle .lp-keys button:active {
+        background: #666;
+    }
+
+#lumi-phone-puzzle .lp-keys .lp-green {
+    color: #65df80;
+}
+
+#lumi-phone-puzzle .lp-keys .lp-red {
+    color: #ff6565;
+}
+
+#lp-success {
+    margin-top: 20px;
+}
+
+    #lp-success[hidden] {
+        display: none !important;
+    }
