@@ -5,7 +5,7 @@ window.LUMI_LEADERBOARD = [
     { name: "Estelle", stars: 12 },
     { name: "Sonja", stars: 9 },
     { name: "Marte", stars: 0 },
-    { name: "Tauri", stars: 11 }, // Anette
+    { name: "Tauri", stars: 14 }, // Anette
     { name: "Cookie", stars: 12 }, // Juni
     { name: "Matt", stars: 0 }, 
     { name: "Siwia", stars: 11 }, // Silvia 
@@ -19,7 +19,7 @@ window.LUMI_LEADERBOARD = [
     { name: "Legolas", stars: 11 }, // Finn
     { name: "Alex:D", stars: 1.5 }, // Alex chemie
     { name: "Aang", stars: 12 }, // Rasmus
-    { name: "Elli", stars: 9 },
+    { name: "Elli", stars: 12 },
     { name: "Mimi", stars: 11 }, // Gudrun
     { name: "Isolde", stars: 9 }, // Isolde 
     { name: "Chiacomo", stars: 12 }, // Giacomo 
