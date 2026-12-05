@@ -264,3 +264,197 @@ window.LUMI_STORIES[10] = {
         ]
     }
 };
+window.LUMI_STORIES[11] = {
+    image: 'images/story/day-11.png',
+    de: {
+        title: 'Aber wirklich das letzte!',
+        steps: [
+            {
+                speaker: 'lumi',
+                text: 'Biiiiitte, noch ein letztes R\u00e4tsel? Ich verspreche es! Es ist wirklich das letzte!',
+                audio: 'day-11-de-01.m4a'
+            },
+            {
+                speaker: 'guest',
+                text: '...',
+                audio: 'day-01-grumble.m4a'
+            },
+            {
+                text: 'Von {name} war nur ein genervtes Schnaufen zu h\u00f6ren.'
+            },
+            {
+                text: 'Doch schon waren die beiden ein letztes Mal gemeinsam in das R\u00e4tselbuch vertieft.'
+            }
+        ]
+    },
+    en: {
+        title: 'Just One Last Puzzle!',
+        steps: [
+            {
+                speaker: 'lumi',
+                text: 'Pleeeease, just one last puzzle? I promise! It really is the last one!',
+                audio: 'day-11-en-01.m4a'
+            },
+            {
+                speaker: 'guest',
+                text: '...',
+                audio: 'day-01-grumble.m4a'
+            },
+            {
+                text: 'All that could be heard from {name} was an exasperated snort.'
+            },
+            {
+                text: 'But moments later, the two of them were absorbed in the puzzle book together one last time.'
+            }
+        ]
+    }
+};
+window.LUMI_STORIES[12] = {
+    image: 'images/story/day-12.png',
+    de: {
+        title: 'Ein w\u00e4rmendes Feuer',
+        steps: [
+            {
+                text: 'Tats\u00e4chlich hatten die beiden das restliche Tageslicht damit verbracht, R\u00e4tsel zu l\u00f6sen.'
+            },
+            {
+                text: 'Die letzten Sonnenstrahlen schimmerten durch die B\u00e4ume, und es wurde immer k\u00e4lter.'
+            },
+            {
+                speaker: 'lumi',
+                text: 'Ohhh \u2026 ist es wirklich schon so sp\u00e4t?',
+                audio: 'day-12-de-01.m4a'
+            },
+            {
+                text: 'Um sich ein wenig aufzuw\u00e4rmen und etwas Licht zu haben, beschlossen die beiden, ein kleines Lagerfeuer zu machen.'
+            },
+            {
+                text: 'Lumi kramte in ihrer Tasche und holte eine Schachtel Streichh\u00f6lzer hervor.'
+            },
+            {
+                text: 'Doch selbst daraus konnte Lumi noch ein R\u00e4tsel machen!'
+            }
+        ]
+    },
+    en: {
+        title: 'A Warming Fire',
+        steps: [
+            {
+                text: 'The two of them had actually spent the rest of the daylight solving puzzles.'
+            },
+            {
+                text: 'The last rays of sunlight shimmered through the trees, and it was getting colder and colder.'
+            },
+            {
+                speaker: 'lumi',
+                text: 'Ohhh ... is it really that late already?',
+                audio: 'day-12-en-01.m4a'
+            },
+            {
+                text: 'To warm themselves up and have a little light, the two decided to make a small campfire.'
+            },
+            {
+                text: 'Lumi rummaged through her bag and pulled out a box of matches.'
+            },
+            {
+                text: 'But even with those, Lumi managed to come up with another puzzle!'
+            }
+        ]
+    }
+};
+window.LUMI_STORIES[13] = {
+    image: 'images/story/day-13.png',
+    de: {
+        title: 'Ein ziemliches Durcheinander',
+        steps: [
+            {
+                text: 'Am n\u00e4chsten Morgen machten sich die beiden gut ausgeschlafen wieder auf den Weg.'
+            },
+            {
+                text: 'Nach einer Weile erreichten sie eine riesige Wegkreuzung mit unz\u00e4hligen Wegweisern.'
+            },
+            {
+                text: 'Doch irgendjemand hatte sich offenbar einen Spa\u00df erlaubt und s\u00e4mtliche Wegweiser durcheinandergebracht!'
+            },
+            {
+                text: 'Ratlos betrachteten Lumi und {name} die vielen Schilder. Sie brauchen deine Hilfe!'
+            }
+        ]
+    },
+    en: {
+        title: 'Quite a Mess',
+        steps: [
+            {
+                text: 'The next morning, feeling well rested, the two set off again.'
+            },
+            {
+                text: 'After a while, they reached an enormous crossroads with countless signposts.'
+            },
+            {
+                text: 'But apparently, someone had played a prank and mixed up all the signposts!'
+            },
+            {
+                text: 'Lumi and {name} stared at the signs in confusion. They need your help!'
+            }
+        ]
+    }
+};
+window.LUMI_STORIES[14] = {
+    image: 'images/story/day-14.png',
+    de: {
+        title: 'Eine Entscheidung mit sechs Seiten',
+        steps: [
+            {
+                text: 'Die beiden hatten es tats\u00e4chlich geschafft, wieder Ordnung in das Wegweiser-Chaos zu bringen.'
+            },
+            {
+                text: 'Doch wohin sollten sie jetzt gehen?'
+            },
+            {
+                text: 'Ratlos standen sie noch immer an derselben Kreuzung.'
+            },
+            {
+                speaker: 'guest',
+                text: 'Wir k\u00f6nnten doch einfach w\u00fcrfeln und den Zufall entscheiden lassen!',
+                audio: 'day-14-de-01.m4a'
+            },
+            {
+                text: 'Lumi fand die Idee gro\u00dfartig!'
+            },
+            {
+                text: 'Doch woher sollten sie mitten im Wald einen W\u00fcrfel bekommen?'
+            },
+            {
+                text: 'Da blieb ihnen wohl nichts anderes \u00fcbrig, als selbst einen zu basteln.'
+            }
+        ]
+    },
+    en: {
+        title: 'A Six-Sided Decision',
+        steps: [
+            {
+                text: 'The two had actually managed to sort out the chaotic signposts.'
+            },
+            {
+                text: 'But which way should they go now?'
+            },
+            {
+                text: 'Still puzzled, they stood at the very same crossroads.'
+            },
+            {
+                speaker: 'guest',
+                text: 'Why don\'t we roll a die and let chance decide?',
+                audio: 'day-14-en-01.m4a'
+            },
+            {
+                text: 'Lumi thought it was a brilliant idea!'
+            },
+            {
+                text: 'But where could they possibly find a die in the middle of the forest?'
+            },
+            {
+                text: 'It seemed they had no choice but to make one themselves.'
+            }
+        ]
+    }
+};

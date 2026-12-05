@@ -23,6 +23,6 @@ window.LUMI_LEADERBOARD = [
     { name: "Mimi", stars: 11 }, // Gudrun
     { name: "Isolde", stars: 9 }, // Isolde 
     { name: "Chiacomo", stars: 12 }, // Giacomo 
-    { name: "Jan", stars: 12 }, 
+    { name: "Jan", stars: 15 }, 
     { name: "Nikolai", stars: 8 },
 ];

@@ -386,6 +386,46 @@ const RIDDLE_TEXT = {
             'Jetzt wird gerechnet! Erkenne das Muster und finde die fehlende Zahl.\n\nSchicke deine L\u00f6sung an Ines!'
         ]
     },
+    11: {
+        en: [
+            'The Christmas Crossword',
+            'Solve the crossword. The numbered letters reveal the secret word.\n\nSend your answer to Ines!'
+        ],
+        de: [
+            'Das Weihnachts-Kreuzwortr\u00e4tsel',
+            'L\u00f6se das Kreuzwortr\u00e4tsel. Die nummerierten Buchstaben ergeben das geheime L\u00f6sungswort.\n\nSchicke deine L\u00f6sung an Ines!'
+        ]
+    },
+    12: {
+        en: [
+            'The Matchstick Puzzle',
+            'Move exactly three matchsticks to turn these three equilateral triangles into four equilateral triangles of any size.\n\nThe matchsticks must not cross or overlap.\n\nSend your solution to Ines!'
+        ],
+        de: [
+            'Das Streichholzr\u00e4tsel',
+            'Lege genau drei Streichh\u00f6lzer um, sodass aus den drei gleichseitigen Dreiecken vier gleichseitige Dreiecke beliebiger Gr\u00f6\u00dfe entstehen.\n\nDabei d\u00fcrfen sich die Streichh\u00f6lzer weder kreuzen noch \u00fcberlappen.\n\nSchicke deine L\u00f6sung an Ines!'
+        ]
+    },
+    13: {
+        en: [
+            'The Signpost Chaos',
+            'Connect the matching pairs using straight lines.\n\nSome of the lines will cross. How many intersections can you count?\n\nSend your answer to Ines!'
+        ],
+        de: [
+            'Das Wegweiser-Chaos',
+            'Verbinde die zusammengeh\u00f6renden Paare mit geraden Linien.\n\nDabei werden sich einige Linien kreuzen. Wie viele Kreuzungspunkte kannst du z\u00e4hlen?\n\nSchicke deine L\u00f6sung an Ines!'
+        ]
+    },
+    14: {
+        en: [
+            'The Cube Puzzle',
+            'Which of the following shapes cannot be folded into a cube?\n\nSend your answer to Ines!'
+        ],
+        de: [
+            'Das W\u00fcrfelr\u00e4tsel',
+            'Welches der abgebildeten Netze l\u00e4sst sich nicht zu einem W\u00fcrfel zusammenfalten?\n\nSchicke deine L\u00f6sung an Ines!'
+        ]
+    },
     16: {
         en: [
             'The Mysterious Phone',
