@@ -339,11 +339,11 @@ const RIDDLE_TEXT = {
     6: {
         en: [
             'The Secret of the Christmas Lights',
-            'Help St. Nicholas make his Christmas lights shine!\n\nThe numbers along the edges indicate how many light bulbs should be lit in each row and column.\n\nTwo lit bulbs must not be directly adjacent horizontally or vertically. Diagonal neighbours are allowed.\n\nHave you found all the lit bulbs? Now take a closer look at the pattern of lit and unlit bulbs in each row.\n\nWhat hidden message can you discover?\n\nSend your answer to Ines!'
+            'Help St. Nicholas make his Christmas lights shine!\n\nThe numbers along the edges indicate the lengths of groups of consecutive lit bulbs in each row and column.\n\nThe groups must appear in the indicated order. There must be at least one unlit bulb between two groups.\n\nFor example, the numbers 1 and 2 indicate one single lit bulb followed by a group of two consecutive lit bulbs.\n\nHave you found all the lit bulbs? Now take a closer look at the pattern of lit and unlit bulbs in each row.\n\nWhat hidden message can you discover?\n\nSend your answer to Ines!'
         ],
         de: [
             'Das Geheimnis der Lichterkette',
-            'Hilf dem Nikolaus, seine Lichterkette zum Leuchten zu bringen!\n\nDie Zahlen am Rand geben an, wie viele Gl\u00fchbirnen in der jeweiligen Zeile und Spalte leuchten sollen.\n\nZwei leuchtende Gl\u00fchbirnen d\u00fcrfen weder waagerecht noch senkrecht direkt nebeneinanderliegen. Diagonal d\u00fcrfen sie sich jedoch ber\u00fchren.\n\nHast du alle leuchtenden Gl\u00fchbirnen gefunden? Dann betrachte das Muster aus leuchtenden und ausgeschalteten Gl\u00fchbirnen in den einzelnen Zeilen genauer.\n\nWelche Botschaft verbirgt sich darin?\n\nSchicke deine L\u00f6sung an Ines!'
+            'Hilf dem Nikolaus, seine Lichterkette zum Leuchten zu bringen!\n\nDie Zahlen am Rand geben an, wie viele Gl\u00fchbirnen in einer Gruppe direkt hintereinander leuchten sollen.\n\nDie Gruppen m\u00fcssen in der angegebenen Reihenfolge angeordnet sein. Zwischen zwei Gruppen muss mindestens eine Gl\u00fchbirne ausgeschaltet bleiben.\n\nBeispiel: Die Zahlen 1 und 2 bedeuten, dass zun\u00e4chst eine einzelne Gl\u00fchbirne und anschlie\u00dfend eine Gruppe aus zwei direkt nebeneinanderliegenden Gl\u00fchbirnen leuchten sollen.\n\nHast du alle leuchtenden Gl\u00fchbirnen gefunden? Dann betrachte das Muster aus leuchtenden und ausgeschalteten Gl\u00fchbirnen in den einzelnen Zeilen genauer.\n\nWelche Botschaft verbirgt sich darin?\n\nSchicke deine L\u00f6sung an Ines!'
         ]
     },
     7: {
