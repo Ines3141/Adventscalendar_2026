@@ -458,3 +458,56 @@ window.LUMI_STORIES[14] = {
         ]
     }
 };
+window.LUMI_STORIES[15] = {
+    image: 'images/story/day-15.png',
+    de: {
+        title: 'Alea iacta est \u2013 Die W\u00fcrfel sind gefallen!',
+        steps: [
+            {
+                text: 'Der W\u00fcrfel hatte entschieden: Es ging in Richtung der Inkas!'
+            },
+            {
+                text: 'Eine ganze Weile folgten die beiden dem verschneiten Pfad, bis sie vor einem riesigen, uralten Steintor standen.'
+            },
+            {
+                text: 'Langsam und mit einem tiefen Knarren \u00f6ffnete sich das Tor.'
+            },
+            {
+                speaker: 'lumi',
+                text: 'Wooooow!!!',
+                audio: 'day-15-wow.m4a'
+            },
+            {
+                text: 'Vor ihnen erstreckte sich ein gigantisches Labyrinth. In der Ferne konnten sie die Spitze eines geheimnisvollen Tempels erkennen.'
+            },
+            {
+                text: 'Doch um den Tempel zu erreichen, mussten sie zun\u00e4chst einen Weg durch das Labyrinth finden!'
+            }
+        ]
+    },
+    en: {
+        title: 'Alea iacta est \u2013 The Die Is Cast!',
+        steps: [
+            {
+                text: 'The die had decided: they were heading towards the land of the Incas!'
+            },
+            {
+                text: 'The two followed the snowy path for quite some time until they reached an enormous, ancient stone gateway.'
+            },
+            {
+                text: 'Slowly, with a deep creaking sound, the gate opened.'
+            },
+            {
+                speaker: 'lumi',
+                text: 'Wooooow!!!',
+                audio: 'day-15-wow.m4a'
+            },
+            {
+                text: 'An enormous labyrinth stretched out before them. In the distance, they could see the top of a mysterious temple.'
+            },
+            {
+                text: 'But to reach the temple, they first had to find their way through the labyrinth!'
+            }
+        ]
+    }
+};

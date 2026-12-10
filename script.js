@@ -426,6 +426,16 @@ const RIDDLE_TEXT = {
             'Welches der abgebildeten Netze l\u00e4sst sich nicht zu einem W\u00fcrfel zusammenfalten?\n\nSchicke deine L\u00f6sung an Ines!'
         ]
     },
+    15: {
+        en: [
+            'The Mysterious Labyrinth',
+            'Find your way through the labyrinth and unravel the secrets that lie along the path.\n\nSend your final answer to Ines!'
+        ],
+        de: [
+            'Das geheimnisvolle Labyrinth',
+            'Finde den richtigen Weg durch das Labyrinth und l\u00f6se die Geheimnisse, die auf dem Weg liegen.\n\nSchicke deine endg\u00fcltige L\u00f6sung an Ines!'
+        ]
+    },
     16: {
         en: [
             'The Mysterious Phone',
