@@ -54,46 +54,85 @@ window.LUMI_PHONE = (() => {
         $('lp-end').onclick = () => { cancelCall(); digits = ''; update(); $('lp-status').textContent = ''; };
         $('lp-call').onclick = () => {
             if (busy || disposed || !digits) return;
+
             busy = true;
-            const correct = digits === '0', token = ++generation;
-            $('lp-status').textContent = de ? 'Verbindungsaufbau ...' : 'Connecting ...';
+            const correct = digits === '0';
+            const token = ++generation;
+
+            const valid = () =>
+                !disposed && token === generation;
+
+            $('lp-status').textContent =
+                de ? 'Verbindungsaufbau ...' : 'Connecting ...';
+
             tone(425, .65);
-            audio = new Audio('audio/phone/' + (correct ? 'correct' : 'wrong') + '-' + lang + '.m4a');
-            const recording = audio;
-            function fail() {
-                if (disposed || token !== generation) return;
-                busy = false;
 
-                if (correct) {
-                    $('lp-status').textContent =
-                        de ? 'Verbunden' : 'Connected';
-
-                    $('lp-success').hidden = false;
-                } else {
-                    $('lp-status').textContent =
-                        de ? 'Kein Anschluss' : 'Number not in service';
-                }
-
+            function finish(status) {
+                if (!valid()) return;
+                cancelCall();
                 digits = '';
                 update();
+                $('lp-status').textContent = status;
             }
+
+            if (!correct) {
+                callTimer = setTimeout(() => {
+                    if (!valid()) return;
+
+                    tone(480, .45, 620);
+
+                    finish(de
+                        ? 'Kein Anschluss unter dieser Nummer.'
+                        : 'Number not in service.');
+                }, 700);
+
+                return;
+            }
+
+            function fail() {
+                finish(de
+                    ? 'Audio nicht verf\u00fcgbar. Bitte erneut versuchen.'
+                    : 'Audio unavailable. Please try again.');
+            }
+
+            audio = new Audio('audio/phone/christmas-tree.m4a');
+
+            const recording = audio;
+
             recording.onerror = fail;
+
             recording.onended = () => {
-                if (disposed || token !== generation) return;
-                busy = false;
-                $('lp-status').textContent = correct ? (de ? 'Verbunden' : 'Connected') : (de ? 'Kein Anschluss' : 'Number not in service');
-                if (correct) $('lp-success').hidden = false;
-                digits = ''; update();
-            };
-            callTimer = setTimeout(() => {
-                if (disposed || token !== generation) return;
+                if (!valid()) return;
+
+                recording.onended = () => {
+                    if (!valid()) return;
+
+                    $('lp-success').hidden = false;
+
+                    finish(de ? 'Verbunden' : 'Connected');
+                };
+
+                recording.src =
+                    'audio/phone/correct-' + lang + '.m4a';
+
                 recording.play().catch(fail);
-            }, 700);
+            };
+
+            $('lp-status').textContent =
+                de ? 'Verbunden' : 'Connected';
+
+            recording.play().catch(fail);
         };
+
         $('lp-continue').onclick = () => {
-            if (busy) return;
-            if (window.LUMI_STARS?.discover) window.LUMI_STARS.discover(16, lang);
-            else $('lp-status').textContent = de ? 'Sternanimation nicht verf\u00fcgbar.' : 'Star animation unavailable.';
+            if (busy || disposed) return;
+
+            document.dispatchEvent(
+                new KeyboardEvent('keydown', {
+                    key: 'Escape',
+                    bubbles: true
+                })
+            );
         };
     }
     return { html, bind, stop: () => cleanup() };

@@ -511,3 +511,62 @@ window.LUMI_STORIES[15] = {
         ]
     }
 };
+window.LUMI_STORIES[16] = {
+    image: 'images/story/day-16.png',
+    de: {
+        title: 'Ein Funken Hoffnung',
+        steps: [
+            {
+                text: 'Links, rechts, links, zur\u00fcck, \u00fcber einen Stock, geradeaus \u2026 oder waren sie hier nicht schon einmal gewesen?'
+            },
+            {
+                text: 'Sie hatten sich tats\u00e4chlich verirrt!'
+            },
+            {
+                text: 'Verzweifelt setzte sich Lumi auf den kalten Boden und vergrub ihr Gesicht in ihren H\u00e4nden.'
+            },
+            {
+                text: 'Doch {name} wollte so schnell nicht aufgeben.'
+            },
+            {
+                text: 'Pl\u00f6tzlich fiel ihm etwas ein. Er kramte in seiner Tasche und holte ein altes Handy hervor.'
+            },
+            {
+                speaker: 'guest',
+                text: 'Warte mal! Vielleicht k\u00f6nnen wir jemanden um Hilfe bitten!',
+                audio: 'day-16-de-01.m4a'
+            },
+            {
+                text: 'Doch es gab ein kleines Problem: Er konnte sich nicht mehr an die richtige Telefonnummer erinnern.'
+            }
+        ]
+    },
+    en: {
+        title: 'A Glimmer of Hope',
+        steps: [
+            {
+                text: 'Left, right, left, back again, over a stick, straight ahead ... hadn\'t they been here before?'
+            },
+            {
+                text: 'They had actually got lost!'
+            },
+            {
+                text: 'In despair, Lumi sat down on the cold ground and buried her face in her hands.'
+            },
+            {
+                text: 'But {name} wasn\'t ready to give up just yet.'
+            },
+            {
+                text: 'Suddenly, he had an idea. He rummaged through his bag and pulled out an old mobile phone.'
+            },
+            {
+                speaker: 'guest',
+                text: 'Wait a minute! Maybe we can call someone for help!',
+                audio: 'day-16-en-01.m4a'
+            },
+            {
+                text: 'But there was one little problem: he couldn\'t remember the correct phone number.'
+            }
+        ]
+    }
+};
