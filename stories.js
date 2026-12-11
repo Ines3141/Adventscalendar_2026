@@ -570,3 +570,172 @@ window.LUMI_STORIES[16] = {
         ]
     }
 };
+window.LUMI_STORIES[17] = {
+    image: 'images/story/day-17.png',
+    de: {
+        title: 'Ein Lichtblick',
+        steps: [
+            {
+                text: 'Tats\u00e4chlich hatten Lumi und {name} die richtige Telefonnummer gefunden. Der geheimnisvolle Anrufer hatte versprochen, sich noch einmal zu melden.'
+            },
+            {
+                text: 'Pl\u00f6tzlich klingelte {name}s Handy.'
+            },
+            {
+                speaker: 'caller',
+                text: 'H\u00f6rt zu! Ich habe noch einmal dar\u00fcber nachgedacht. Ihr habt doch einen Stern, oder? Folgt seinem Licht! Es wird von den W\u00e4nden reflektiert und sollte euch den Weg zum Tempel zeigen. Viel Gl\u00fcck!',
+                audio: 'day-17-de-01.m4a'
+            },
+            {
+                text: 'Lumi holte aufgeregt den Stern hervor.'
+            },
+            {
+                text: 'Ob sie nun endlich einen Weg aus dem Labyrinth finden w\u00fcrden?'
+            }
+        ]
+    },
+    en: {
+        title: 'A Ray of Hope',
+        steps: [
+            {
+                text: 'Lumi and {name} had actually managed to find the correct phone number. The mysterious caller had promised to call them back.'
+            },
+            {
+                text: 'Suddenly, {name}\'s phone rang.'
+            },
+            {
+                speaker: 'caller',
+                text: 'Listen! I\'ve been thinking about it. You have a star, don\'t you? Follow its light! It will reflect off the walls and should guide you to the temple. Good luck!',
+                audio: 'day-17-en-01.m4a'
+            },
+            {
+                text: 'Excitedly, Lumi took out the star.'
+            },
+            {
+                text: 'Would they finally find their way out of the labyrinth?'
+            }
+        ]
+    }
+};
+window.LUMI_STORIES[18] = {
+    image: 'images/story/day-18.png',
+    de: {
+        title: 'Die Tore des Tempels',
+        steps: [
+            {
+                text: 'Dank des magischen Lichts des Sterns hatten Lumi und {name} endlich den Weg aus dem Labyrinth gefunden.'
+            },
+            {
+                text: 'Und da stand er nun \u2013 der geheimnisvolle Tempel!'
+            },
+            {
+                text: 'Lumi war au\u00dfer Atem vor Freude. Sie sp\u00fcrte es ganz deutlich: Der zweite Stern musste ganz in der N\u00e4he sein!'
+            },
+            {
+                text: 'Ob er sich tats\u00e4chlich im Inneren des Tempels verbarg?'
+            },
+            {
+                text: 'Sie n\u00e4herten sich langsam dem riesigen Eingangstor. Doch wie sollten sie hineinkommen?'
+            },
+            {
+                text: 'Bei genauerem Hinsehen entdeckten sie vier seltsame, sich \u00fcberlappende Formen, die das Tor versiegelten. Neben jeder Form war eine geheimnisvolle Botschaft eingraviert.'
+            },
+            {
+                text: 'Offenbar mussten sie erst das Geheimnis der vier Formen l\u00fcften, bevor sich das Tor \u00f6ffnen w\u00fcrde.'
+            }
+        ]
+    },
+    en: {
+        title: 'The Gates of the Temple',
+        steps: [
+            {
+                text: 'Thanks to the magical light of the star, Lumi and {name} had finally found their way out of the labyrinth.'
+            },
+            {
+                text: 'And there it stood \u2013 the mysterious temple!'
+            },
+            {
+                text: 'Lumi was breathless with excitement. She could feel it: the second star had to be somewhere nearby!'
+            },
+            {
+                text: 'Could it really be hidden inside the temple?'
+            },
+            {
+                text: 'They slowly approached the enormous entrance gate. But how were they supposed to get inside?'
+            },
+            {
+                text: 'On closer inspection, they discovered four strange, overlapping shapes sealing the gate. A mysterious message was engraved next to each shape.'
+            },
+            {
+                text: 'Apparently, they would have to unravel the secret of the four shapes before the gate would open.'
+            }
+        ]
+    }
+};
+window.LUMI_STORIES[19] = {
+    image: 'images/story/day-19.png',
+    de: {
+        title: 'Ein unheimliches Zischen',
+        steps: [
+            {
+                text: 'Das riesige Tor \u00f6ffnete sich langsam mit einem dumpfen Grollen.'
+            },
+            {
+                text: 'Vorsichtig betraten Lumi und {name} den geheimnisvollen Tempel.'
+            },
+            {
+                text: 'Doch pl\u00f6tzlich erhob sich vor ihnen eine riesige Kreatur aus dem Boden. Ein unheimliches Zischen erf\u00fcllte den Raum.'
+            },
+            {
+                text: 'Lumi und {name} zitterten am ganzen K\u00f6rper und wollten gerade die Flucht ergreifen, als das Zischen pl\u00f6tzlich immer deutlicher wurde.'
+            },
+            {
+                text: 'Einzelne Wortfetzen purzelten aus dem Maul der Kreatur.'
+            },
+            {
+                text: 'Doch was sollte das bedeuten?'
+            },
+            {
+                text: 'Lumi warf {name} einen fragenden Blick zu.'
+            },
+            {
+                text: 'Nat\u00fcrlich! Es war ein R\u00e4tsel!'
+            },
+            {
+                text: 'Um die geheimnisvolle Botschaft zu entschl\u00fcsseln, mussten sie sich die einzelnen Wortfetzen wohl etwas genauer ansehen.'
+            }
+        ]
+    },
+    en: {
+        title: 'An Eerie Hiss',
+        steps: [
+            {
+                text: 'The enormous gate slowly opened with a deep rumble.'
+            },
+            {
+                text: 'Lumi and {name} cautiously entered the mysterious temple.'
+            },
+            {
+                text: 'But suddenly, a gigantic creature rose from the floor before them. An eerie hiss filled the room.'
+            },
+            {
+                text: 'Lumi and {name} were trembling from head to toe and were just about to run away when the hissing suddenly became clearer.'
+            },
+            {
+                text: 'Fragments of words tumbled out of the creature\'s mouth.'
+            },
+            {
+                text: 'But what could they possibly mean?'
+            },
+            {
+                text: 'Lumi gave {name} a puzzled look.'
+            },
+            {
+                text: 'Of course! It was a riddle!'
+            },
+            {
+                text: 'To decipher the mysterious message, they would have to take a closer look at the individual word fragments.'
+            }
+        ]
+    }
+};

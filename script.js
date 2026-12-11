@@ -165,7 +165,9 @@ function runStory() {
                     ? (lang === 'de' ? 'Herr Fuchs' : 'Mr. Fox')
                     : speaker === 'nikolaus'
                         ? (lang === 'de' ? 'Nikolaus' : 'St. Nicholas')
-                        : playerName;
+                        : speaker === 'caller'
+                            ? (lang === 'de' ? 'Unbekannter Anrufer' : 'Unknown Caller')
+                            : playerName;
             line.append(label);
         }
         const text = document.createElement('p'); text.textContent = step.text.replaceAll('{name}', () => playerName); line.append(text); transcript.append(line);
@@ -444,6 +446,36 @@ const RIDDLE_TEXT = {
         de: [
             'Das geheimnisvolle Telefon',
             'W\u00e4hle die richtige Nummer und dr\u00fccke die gr\u00fcne Taste.'
+        ]
+    },
+    17: {
+        en: [
+            'Follow the Light',
+            'Follow the beam of light through the labyrinth.\n\nEvery time the beam changes direction, move your marker one position forward.\n\nWhenever the beam crosses its previous path, pop the balloon at your marker\'s current position.\n\nWhat secret message is hidden behind the numbers?\n\nSend your decoded answer to Ines!'
+        ],
+        de: [
+            'Folge dem Licht',
+            'Verfolge den Lichtstrahl durch das Labyrinth.\n\nJedes Mal, wenn der Lichtstrahl seine Richtung \u00e4ndert, r\u00fcckst du mit deinem Marker eine Position weiter.\n\nImmer wenn der Lichtstrahl seinen bisherigen Weg kreuzt, bringst du den Luftballon an der aktuellen Position deines Markers zum Platzen.\n\nWelche geheime Botschaft verbirgt sich hinter den Zahlen?\n\nSchicke deine entschl\u00fcsselte L\u00f6sung an Ines!'
+        ]
+    },
+    18: {
+        en: [
+            'The Secret of the Four Shapes',
+            'Each of the four shapes hides a secret and gives you a little clue.\n\nCan you discover what the four shapes represent?\n\nPlace all the following words in the correct spaces. Remember that a word can belong to several categories at the same time!\n\nHoney \u2013 Balloon \u2013 Chair \u2013 Cabbage \u2013 Tiger \u2013 Cheese \u2013 Carpet \u2013 Pasta \u2013 Kettle \u2013 Banana \u2013 Turkey\n\nSend your answer to Ines!'
+        ],
+        de: [
+            'Das Geheimnis der vier Formen',
+            'Jede der vier Formen verbirgt ein Geheimnis und gibt dir einen kleinen Hinweis.\n\nFindest du heraus, wof\u00fcr die vier Formen stehen?\n\nOrdne alle folgenden W\u00f6rter den richtigen Feldern zu. Beachte dabei, dass ein Wort auch zu mehreren Kategorien gleichzeitig geh\u00f6ren kann!\n\nKabel \u2013 Nuss \u2013 Garten \u2013 Honig \u2013 Hammer \u2013 Gem\u00fcse \u2013 Banane \u2013 Tiger \u2013 Karotte \u2013 Kessel \u2013 Salat\n\nSchicke deine L\u00f6sung an Ines!'
+        ]
+    },
+    19: {
+        en: [
+            'The Mysterious Message',
+            'Solve the rebus puzzles.\n\nWhat mysterious message is the creature trying to tell you?\n\nSend your answer to Ines!'
+        ],
+        de: [
+            'Die geheimnisvolle Botschaft',
+            'Entschl\u00fcssle die Bilderr\u00e4tsel.\n\nWelche geheimnisvolle Botschaft m\u00f6chte euch die Kreatur \u00fcbermitteln?\n\nSchicke deine L\u00f6sung an Ines!'
         ]
     },
 };

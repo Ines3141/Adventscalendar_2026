@@ -1,6 +1,6 @@
 window.LUMI_STARS = (() => {
 
-    const milestones = [8, 17, 24];
+    const milestones = [8, 20, 24];
     const storageKey = 'lumi-discovered-stars-v1';
 
     let found = [];
