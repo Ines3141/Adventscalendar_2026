@@ -13,7 +13,7 @@ window.LUMI_LEADERBOARD = [
     { name: "Monimix29", stars: 0 }, // Ronja
     //{ name: "JK", stars: 0 }, // Jorgen
     //{ name: "Zwiebel", stars: 6 }, // Oma
-    { name: "Miraculix", stars: 41 }, // Ralf
+    { name: "Miraculix", stars: 42 }, // Ralf The 10 instead of 9 i gave three points because it is the correct pattern
     { name: "Pharma-Wichtel", stars: 17 }, // Julia
     { name: "Ocular", stars: 0 }, // Lars
     { name: "Legolas", stars: 37 }, // Finn
@@ -22,7 +22,7 @@ window.LUMI_LEADERBOARD = [
     { name: "Elli", stars: 39 },
     { name: "Mimi", stars: 38 }, // Gudrun
     { name: "Isolde", stars: 9 }, // Isolde 
-    { name: "Chiacomo", stars: 41 }, // Giacomo 
+    { name: "Chiacomo", stars: 42 }, // Giacomo He was only 30 min to late
     { name: "Jan", stars: 36 }, 
     { name: "Nikolai", stars: 17 },
 ];
