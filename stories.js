@@ -584,7 +584,7 @@ window.LUMI_STORIES[17] = {
             {
                 speaker: 'caller',
                 text: 'H\u00f6rt zu! Ich habe noch einmal dar\u00fcber nachgedacht. Ihr habt doch einen Stern, oder? Folgt seinem Licht! Es wird von den W\u00e4nden reflektiert und sollte euch den Weg zum Tempel zeigen. Viel Gl\u00fcck!',
-                audio: 'day-17-de-01.m4a'
+                audio: 'day-17-de-02.m4a'
             },
             {
                 text: 'Lumi holte aufgeregt den Stern hervor.'
