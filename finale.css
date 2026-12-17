@@ -1,0 +1,228 @@
+.finale-challenge {
+    padding: 2rem;
+    max-width: 760px;
+    margin: auto;
+    color: #29251e
+}
+
+    .finale-challenge table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0
+    }
+
+    .finale-challenge td {
+        padding: .5rem;
+        border-bottom: 1px solid #bca46b55
+    }
+
+    .finale-challenge form {
+        display: grid;
+        gap: .7rem;
+        margin-top: 2rem
+    }
+
+    .finale-challenge input {
+        padding: .8rem;
+        color: #222;
+        background: #fff;
+        border-radius: .4rem
+    }
+
+#finale-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: radial-gradient(ellipse at top,#18243d,#03050b 70%);
+    color: #efcb78;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    overflow: hidden
+}
+
+#lumi-star-overlay {
+    z-index: 10000
+}
+
+.finale-stage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: clamp(16px,5vw,60px);
+    overflow: hidden;
+    position: relative
+}
+
+    .finale-stage h1 {
+        font-size: clamp(2rem,6vw,4rem)
+    }
+
+    .finale-stage p {
+        font-size: clamp(1rem,3vw,1.5rem);
+        max-width: 750px;
+        white-space: pre-wrap
+    }
+
+    .finale-stage h2 {
+        font-size: 2.5rem
+    }
+
+#finale-screen nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: 1rem;
+    background: #080b13
+}
+
+#finale-screen button {
+    background: #252b3c;
+    color: #f5d891;
+    border: 1px solid #ad925c;
+    border-radius: .4rem;
+    padding: .6rem
+}
+
+.finale-slides img {
+    width: 100%;
+    height: 85%;
+    object-fit: contain;
+    animation: finale-in 3s ease both;
+    animation-play-state: var(--play,running)
+}
+
+@keyframes finale-in {
+    0% {
+        opacity: 0;
+        transform: scale(.98)
+    }
+
+    20%,85% {
+        opacity: 1
+    }
+
+    100% {
+        opacity: .8;
+        transform: scale(1.025)
+    }
+}
+
+.crawl-stage {
+    perspective: 450px;
+    display: block
+}
+
+.finale-crawl {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: clamp(1.3rem,4vw,2.4rem);
+    line-height: 1.5;
+    max-width: 750px;
+    margin: auto;
+    animation: finale-crawl linear both;
+    animation-play-state: var(--play,running)
+}
+
+@keyframes finale-crawl {
+    from {
+        transform: rotateX(18deg) translateY(70vh)
+    }
+
+    to {
+        transform: rotateX(18deg) translateY(-110%)
+    }
+}
+
+.finale-credits {
+    width: min(100%,650px);
+    animation: finale-roll linear both;
+    animation-play-state: var(--play,running)
+}
+
+    .finale-credits p {
+        margin: 0 0 1.6rem
+    }
+
+    .finale-credits small {
+        color: #ddd
+    }
+
+@keyframes finale-roll {
+    from {
+        transform: translateY(75vh)
+    }
+
+    to {
+        transform: translateY(-110%)
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .finale-slides img {
+        animation: none
+    }
+
+    .finale-crawl, .finale-credits {
+        animation: none;
+        max-height: 100%;
+        overflow: auto
+    }
+
+    .finale-stage {
+        overflow: auto
+    }
+}
+
+.riddle-view .finale-challenge {
+    background: #f5f0e5;
+    color: #29251e;
+    padding: clamp(16px,4vw,32px);
+    overflow-y: auto;
+    text-align: left
+}
+
+.finale-challenge h2, .finale-challenge h3, .finale-challenge p, .finale-challenge td, .finale-challenge label {
+    color: #29251e
+}
+
+.finale-challenge h2, .finale-challenge h3 {
+    text-align: center
+}
+
+.finale-challenge td {
+    border-bottom: 1px solid #c9bda6
+}
+
+    .finale-challenge td:first-child {
+        font-weight: 600
+    }
+
+.finale-challenge #back-to-story {
+    background: #fffaf0;
+    color: #29251e;
+    border: 1px solid #b8a47e;
+    border-radius: 8px;
+    padding: 8px 14px;
+    margin-bottom: 12px;
+    cursor: pointer
+}
+
+.finale-challenge #finale-code {
+    width: 100%;
+    box-sizing: border-box
+}
+
+.finale-challenge .gold-button {
+    color: #29251e;
+    background: #e5c77e
+}
+
+.finale-challenge #finale-status {
+    color: #842b20
+}

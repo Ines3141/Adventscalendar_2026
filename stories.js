@@ -1037,3 +1037,53 @@ window.LUMI_STORIES[23] = {
         ]
     }
 };
+
+window.LUMI_STORIES[24] = {
+    "image": "images/story/day-24.png",
+    "de": {
+        "title": "Wie endet das Abenteuer?",
+        "steps": [
+            {
+                "text": "Lumi wartete ungeduldig."
+            },
+            {
+                "text": "Die B\u00e4ume hatten ihr den richtigen Weg verraten. Nun wusste sie, wo sie den letzten Stern finden konnte."
+            },
+            {
+                "text": "Doch wo blieb {name}?"
+            },
+            {
+                "text": "Pl\u00f6tzlich h\u00f6rte sie hinter sich das Knirschen von Schuhen im Schnee.",
+                "audio": "day-24-footsteps.m4a",
+                "speaker": "narrator",
+                "after": 1200
+            },
+            {
+                "text": "Sie drehte sich um \u2026"
+            }
+        ]
+    },
+    "en": {
+        "title": "How Does the Adventure End?",
+        "steps": [
+            {
+                "text": "Lumi waited impatiently."
+            },
+            {
+                "text": "The trees had shown her the way. Now she knew where to find the final star."
+            },
+            {
+                "text": "But where was {name}?"
+            },
+            {
+                "text": "Suddenly, she heard the crunch of footsteps in the snow behind her.",
+                "audio": "day-24-footsteps.m4a",
+                "speaker": "narrator",
+                "after": 1200
+            },
+            {
+                "text": "She turned around \u2026"
+            }
+        ]
+    }
+};

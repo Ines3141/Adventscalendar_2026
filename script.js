@@ -134,7 +134,7 @@ function runStory() {
     const schedule = (ms) => { clearTimeout(storyTimer); if (!storyPaused && valid()) storyTimer = setTimeout(next, ms); };
     function next() {
         if (!valid() || storyPaused) return;
-        if (storyStep >= steps.length) { pause.disabled = true; open.textContent = tr[lang].open + ' ✧'; open.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+        if (storyStep >= steps.length) { pause.disabled = true; open.textContent = (active === 24 ? (de ? 'Wie geht die Geschichte weiter?' : 'How does the story continue?') : tr[lang].open) + ' ✧'; open.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
         const step = steps[storyStep++];
         const line = document.createElement('div');
         const speaker = step.speaker || (step.audio ? 'lumi' : 'narrator');
@@ -185,7 +185,7 @@ function runStory() {
         backgroundMusic.pause();
         const audio = new Audio(base + 'audio/story/' + step.audio); dialogue = audio;
         let finished = false;
-        const done = () => { if (finished || !valid() || dialogue !== audio) return; finished = true; clearTimeout(storyTimer); audio.pause(); dialogue = null; startBackgroundMusic(); schedule(100); };
+        const done = () => { if (finished || !valid() || dialogue !== audio) return; finished = true; clearTimeout(storyTimer); audio.pause(); dialogue = null; startBackgroundMusic(); schedule(step.after || 100); };
         audio.addEventListener('ended', done, { once: true }); audio.addEventListener('error', done, { once: true });
         audio.play().catch(() => { if (!valid() || dialogue !== audio) return; dialogue = null; startBackgroundMusic(); schedule(reading); });
         storyTimer = setTimeout(done, 30000);
@@ -525,6 +525,7 @@ function startBackgroundMusic() {
         void backgroundMusic.play().catch(() => { });
 }
 function modal() {
+    if (active === 24 && riddleOpen) return window.LUMI_FINALE.html(lang);
     if (active === 16 && riddleOpen) {
         const de = lang === 'de';
 
@@ -610,6 +611,7 @@ function render() {
     document.documentElement.lang = lang; document.body.classList.toggle('modal-open', !!active); root.innerHTML = (cinematic ? film() : !welcomed ? welcome() : calendar()) + modal(); syncBackgroundMusic(); bind(); runStory();
 }
 function bind() {
+    if (active === 24 && riddleOpen) window.LUMI_FINALE.bind(lang, base, musicEnabled);
     window.LUMI_TREES?.bind(lang, soundEnabled(), base);
     window.LUMI_SNOWMAN?.bind(lang, soundEnabled());
     window.LUMI_PHONE?.bind(lang);
@@ -801,7 +803,7 @@ function bindPuzzleDrawing(img) {
 }
 
 function onEscape(e) {
-    if (e.key === 'Escape' && active) {
+    if (e.key === 'Escape' && active && !document.querySelector('#finale-screen')) {
         active = 0;
         riddleOpen = false; puzzleOnly = false;
         render(); startBackgroundMusic();
