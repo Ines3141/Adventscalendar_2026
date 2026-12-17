@@ -226,3 +226,153 @@
 .finale-challenge #finale-status {
     color: #842b20
 }
+
+/* Day 24 – festive final challenge */
+
+.riddle-view .finale-challenge {
+    max-width: 760px;
+    margin: auto;
+    padding: clamp(18px, 4vw, 36px);
+    color: #443c30;
+    background: #f5f0e5;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.finale-challenge h2 {
+    color: #594329;
+    font-size: clamp(1.5rem, 4vw, 2.1rem);
+    line-height: 1.3;
+    margin: 20px 0;
+}
+
+    .finale-challenge h2::before {
+        content: "\2726  \2727  \2726";
+        display: block;
+        color: #ad873b;
+        font-size: 1.4rem;
+        letter-spacing: 8px;
+        margin-bottom: 12px;
+    }
+
+.finale-challenge h3 {
+    color: #315a45;
+    font-size: 1.2rem;
+    margin: 24px 0 16px;
+}
+
+.finale-challenge p {
+    color: #443c30;
+    line-height: 1.65;
+    margin: 16px 0;
+}
+
+.finale-challenge table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #d8c9ab;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 24px 0;
+}
+
+.finale-challenge td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #ded3bd;
+}
+
+.finale-challenge tr:nth-child(odd) {
+    background: #fffbf2;
+}
+
+.finale-challenge tr:nth-child(even) {
+    background: #eee7d7;
+}
+
+.finale-challenge tr:last-child td {
+    border-bottom: none;
+}
+
+.finale-challenge td:first-child {
+    width: 43%;
+    color: #594329;
+    font-weight: 600;
+}
+
+.finale-challenge td:last-child {
+    color: #315a45;
+    font-style: italic;
+    font-size: 1.05rem;
+}
+
+/* Personal password section */
+
+.finale-challenge form {
+    background: linear-gradient( 145deg, #203c34, #10251f );
+    border: 1px solid #bca46b;
+    border-radius: 16px;
+    padding: clamp(18px, 4vw, 30px);
+    margin-top: 32px;
+    gap: 14px;
+    text-align: center;
+    box-shadow: 0 6px 20px #00000015;
+}
+
+    .finale-challenge form::before {
+        content: "\2726  \2727  \2726";
+        color: #eac477;
+        font-size: 1.8rem;
+        letter-spacing: 8px;
+    }
+
+    .finale-challenge form label {
+        color: #f0dba6;
+        font-size: 1.15rem;
+        font-weight: 600;
+    }
+
+.finale-challenge #finale-code {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #a99462;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #29251e;
+    font-size: 16px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.finale-challenge form button {
+    background: linear-gradient( 135deg, #f0d99c, #c7a253 );
+    color: #302719;
+    border: 1px solid #bca46b;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter .2s ease;
+}
+
+    .finale-challenge form button:hover {
+        filter: brightness(1.1);
+    }
+
+.finale-challenge #finale-status {
+    color: #ffd0bd;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+    .finale-challenge td {
+        padding: 10px;
+        font-size: .95rem;
+    }
+
+        .finale-challenge td:last-child {
+            font-size: .95rem;
+        }
+}
+
