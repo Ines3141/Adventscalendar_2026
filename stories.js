@@ -940,3 +940,100 @@ window.LUMI_STORIES[22] = {
         ]
     }
 };
+window.LUMI_STORIES[23] = {
+    image: 'images/story/day-23.png',
+
+    de: {
+        title: 'Ein seltsamer Wald',
+        steps: [
+            {
+                text: 'Lumi, {name} und die geheimnisvolle gr\u00fcne Gestalt z\u00fcndeten die magischen Wunderkerzen an.'
+            },
+            {
+                text: 'Und tats\u00e4chlich \u2013 es funktionierte!'
+            },
+            {
+                text: 'Ehe sie sich versahen, befanden sie sich nicht mehr auf dem vertrauten Waldweg, sondern mitten in einer verschneiten Landschaft am Nordpol.'
+            },
+            {
+                text: 'In der Ferne entdeckte Lumi ein schwaches Leuchten. Ob das der letzte Stern war?'
+            },
+            {
+                text: 'Doch wie sollten sie die gr\u00fcne Gestalt loswerden, ohne Verdacht zu erregen?'
+            },
+            {
+                text: 'Die beiden mussten sich etwas einfallen lassen.'
+            },
+            {
+                speaker: 'lumi',
+                text: '{name}, wir m\u00fcssen uns aufteilen! Du lenkst ihn ab und ich schaue nach, woher das Leuchten kommt. Wir treffen uns sp\u00e4ter wieder!',
+                audio: 'day-23-de-01.m4a'
+            },
+            {
+                text: 'W\u00e4hrend {name} die gr\u00fcne Gestalt ablenkte, schlich sich Lumi in Richtung des geheimnisvollen Leuchtens davon.'
+            },
+            {
+                text: 'Pl\u00f6tzlich stand sie mitten in einem Kreis aus zw\u00f6lf B\u00e4umen.'
+            },
+            {
+                text: 'B\u00e4ume? Hier am Nordpol?'
+            },
+            {
+                text: 'Das war wirklich seltsam!'
+            },
+            {
+                text: 'Doch dann geschah etwas noch Seltsameres \u2026'
+            },
+            {
+                text: 'Die B\u00e4ume fingen an zu sprechen!'
+            }
+        ]
+    },
+
+    en: {
+        title: 'A Strange Forest',
+        steps: [
+            {
+                text: 'Lumi, {name} and the mysterious green creature lit the magical sparklers.'
+            },
+            {
+                text: 'And sure enough \u2013 it worked!'
+            },
+            {
+                text: 'Before they knew it, they were no longer on the familiar forest path, but in the middle of a snowy landscape at the North Pole.'
+            },
+            {
+                text: 'In the distance, Lumi spotted a faint glow. Could it be the final star?'
+            },
+            {
+                text: 'But how could they get rid of the green creature without arousing suspicion?'
+            },
+            {
+                text: 'They had to come up with a plan.'
+            },
+            {
+                speaker: 'lumi',
+                text: "{name}, we need to split up! You distract him while I find out where that glow is coming from. We'll meet again later!",
+                audio: 'day-23-en-01.m4a'
+            },
+            {
+                text: 'While {name} distracted the green creature, Lumi quietly slipped away towards the mysterious glow.'
+            },
+            {
+                text: 'Suddenly, she found herself standing in the middle of a circle of twelve trees.'
+            },
+            {
+                text: 'Trees? Here at the North Pole?'
+            },
+            {
+                text: 'That was really strange!'
+            },
+            {
+                text: 'But then something even stranger happened \u2026'
+            },
+            {
+                text: 'The trees started talking!'
+            }
+        ]
+    }
+};
