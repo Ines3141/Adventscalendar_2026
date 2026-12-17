@@ -156,7 +156,7 @@ window.LUMI_STARS = (() => {
             overlay.remove();
 
             document.removeEventListener(
-                'keydown', handleEscape
+                'keydown', handleEscape, true
             );
 
             document.querySelectorAll(
