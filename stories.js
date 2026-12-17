@@ -756,7 +756,8 @@ window.LUMI_STORIES[20] = {
             },
             {
                 speaker: 'lumi',
-                text: 'Was ist denn hier los? Warum liegt hier Schnee im Inneren des Tempels???'
+                text: 'Was ist denn hier los? Warum liegt hier Schnee im Inneren des Tempels???',
+                audio: 'day-20-de-01.m4a'
             },
             {
                 text: 'Am anderen Ende des Raumes war ein schwaches Leuchten zu erkennen.'
@@ -784,7 +785,8 @@ window.LUMI_STORIES[20] = {
             },
             {
                 speaker: 'lumi',
-                text: "What's going on here? Why is there snow inside the temple???"
+                text: "What's going on here? Why is there snow inside the temple???",
+                audio: 'day-20-en-01.m4a'
             },
             {
                 text: 'A faint glow could be seen at the far end of the chamber.'
