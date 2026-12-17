@@ -365,3 +365,104 @@
         overflow: auto;
     }
 }
+
+/* Full-screen mobile-friendly finale */
+#finale-screen .finale-slides {
+    display: flex;
+    padding: 8px;
+    align-items: stretch;
+}
+
+#finale-screen .finale-gallery {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+}
+
+#finale-screen .finale-picture img {
+    height: 90%;
+    animation-duration: 2.65s;
+}
+
+#finale-screen .finale-full-credits {
+    display: block;
+    text-align: center;
+    mask-image: linear-gradient(transparent,#000 7%,#000 93%,transparent);
+}
+
+#finale-screen .finale-credits {
+    max-width: 680px;
+    margin: auto;
+    text-align: center;
+}
+
+    #finale-screen .finale-credits p {
+        margin: 0 auto 1.5rem;
+        text-align: center;
+        font-size: clamp(1.1rem,3vw,1.55rem);
+        line-height: 1.5;
+    }
+
+    #finale-screen .finale-credits small {
+        display: block;
+        text-align: center;
+        font-size: clamp(.95rem,2.5vw,1.15rem);
+    }
+
+#finale-screen .finale-stage > button {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 12px 22px;
+}
+
+#finale-screen .finale-surprise img {
+    position: absolute;
+    bottom: 0;
+    width: min(85vw,520px);
+    max-height: 80%;
+    object-fit: contain;
+    animation: lumi-pop 4s both;
+    animation-play-state: var(--play,running);
+}
+
+#finale-screen .finale-surprise h1 {
+    position: absolute;
+    top: 8%;
+    margin: 0;
+}
+
+@keyframes lumi-pop {
+    0% {
+        transform: translateY(110%)
+    }
+
+    18% {
+        transform: translateY(-4%)
+    }
+
+    27%,80% {
+        transform: translateY(0)
+    }
+
+    100% {
+        transform: translateY(110%)
+    }
+}
+
+@media(max-width:650px) {
+    #finale-screen nav {
+        padding: 8px;
+        gap: 4px;
+    }
+
+    #finale-screen .finale-stage:not(.finale-slides):not(.finale-full-credits):not(.crawl-stage):not(.finale-surprise) {
+        overflow: auto;
+        justify-content: safe center;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    #finale-screen .finale-surprise img {
+        animation: none;
+    }
+}
