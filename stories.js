@@ -798,3 +798,70 @@ window.LUMI_STORIES[20] = {
         ]
     }
 };
+window.LUMI_STORIES[21] = {
+    image: 'images/story/day-19.png',
+
+    de: {
+        title: 'Ein vertrautes Zischen',
+        steps: [
+            {
+                text: 'Lumi und {name} machten sich auf den Weg zum Ausgang des Tempels.'
+            },
+            {
+                speaker: 'guest',
+                text: 'Puh, das war vielleicht unheimlich! Dieser Schneemann hat doch echt einen Knall!',
+                audio: 'day-21-de-01.m4a'
+            },
+            {
+                text: 'Lumi konnte endlich wieder durchatmen. Sie hatten es geschafft! Zwei der drei Sterne waren wiedergefunden.'
+            },
+            {
+                text: 'Doch wo sollten sie nach dem letzten Stern suchen?'
+            },
+            {
+                text: 'Pl\u00f6tzlich ert\u00f6nte wieder dieses vertraute Zischen.'
+            },
+            {
+                text: 'Die riesige Schlange!'
+            },
+            {
+                text: 'Dieses Mal erschraken die beiden nicht. Vielleicht konnte ihnen die Schlange ja noch einmal weiterhelfen.'
+            },
+            {
+                text: 'Doch wie schon bei ihrer ersten Begegnung gab die Schlange nur seltsame Wortfetzen von sich \u2026'
+            }
+        ]
+    },
+
+    en: {
+        title: 'A Familiar Hiss',
+        steps: [
+            {
+                text: 'Lumi and {name} made their way towards the temple exit.'
+            },
+            {
+                speaker: 'guest',
+                text: 'Man, that was spooky! That snowman has some serious problems!',
+                audio: 'day-21-en-01.m4a'
+            },
+            {
+                text: 'Lumi could finally breathe a sigh of relief. They had done it! Two of the three stars had been recovered.'
+            },
+            {
+                text: 'But where should they look for the final star?'
+            },
+            {
+                text: 'Suddenly, they heard that familiar hissing sound again.'
+            },
+            {
+                text: 'The giant serpent!'
+            },
+            {
+                text: 'This time, neither of them was frightened. Perhaps the serpent could help them once again.'
+            },
+            {
+                text: 'But just as during their first encounter, the serpent spoke only in strange fragments of words \u2026'
+            }
+        ]
+    }
+};

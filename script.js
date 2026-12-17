@@ -479,6 +479,16 @@ const RIDDLE_TEXT = {
             'Entschl\u00fcssle die Bilderr\u00e4tsel.\n\nWelche geheimnisvolle Botschaft m\u00f6chte euch die Kreatur \u00fcbermitteln?\n\nSchicke deine L\u00f6sung an Ines!'
         ]
     },
+    21: {
+        en: [
+            'The Mysterious Message',
+            'Solve the rebus puzzles.\n\nWhat mysterious message is the creature trying to tell you?\n\nSend your answer to Ines!'
+        ],
+        de: [
+            'Die geheimnisvolle Botschaft',
+            'Entschl\u00fcssle die Bilderr\u00e4tsel.\n\nWelche geheimnisvolle Botschaft m\u00f6chte euch die Kreatur \u00fcbermitteln?\n\nSchicke deine L\u00f6sung an Ines!'
+        ]
+    },
 };
 RIDDLE_TEXT[20] = {
     de: ['Die geheimnisvollen Schneem\u00e4nner', 'Entschl\u00fcssle den dreistelligen Code der Schneem\u00e4nner und gib ihn in das Schloss ein.'],
