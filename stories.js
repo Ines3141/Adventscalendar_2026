@@ -740,6 +740,7 @@ window.LUMI_STORIES[19] = {
     }
 };
 window.LUMI_STORIES[20] = {
+    image: 'images/story/day-20.png',
     de: {
         title: 'Eine eisige \u00dcberraschung',
         image: 'images/story/day-20.png',
