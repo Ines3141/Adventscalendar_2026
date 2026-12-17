@@ -168,7 +168,9 @@ function runStory() {
                         ? (lang === 'de' ? 'Nikolaus' : 'St. Nicholas')
                         : speaker === 'caller'
                             ? (lang === 'de' ? 'Unbekannter Anrufer' : 'Unknown Caller')
-                            : playerName;
+                            : speaker === 'creature'
+                                ? '???'
+                                : playerName;
             line.append(label);
         }
         const text = document.createElement('p'); text.textContent = step.text.replaceAll('{name}', () => playerName); line.append(text); transcript.append(line);
@@ -487,6 +489,16 @@ const RIDDLE_TEXT = {
         de: [
             'Die geheimnisvolle Botschaft',
             'Entschl\u00fcssle die Bilderr\u00e4tsel.\n\nWelche geheimnisvolle Botschaft m\u00f6chte euch die Kreatur \u00fcbermitteln?\n\nSchicke deine L\u00f6sung an Ines!'
+        ]
+    },
+    22: {
+        de: [
+            'Die magischen Wunderkerzen',
+            'Du hast zwei magische Wunderkerzen und ein Feuerzeug.\n\nJede Wunderkerze brennt genau 60 Minuten lang, wenn sie an einem Ende angez\u00fcndet wird.Allerdings brennen sie ungleichm\u00e4\u00dfig ab.So k\u00f6nnte die erste H\u00e4lfte beispielsweise 50 Minuten brennen und die zweite nur 10 Minuten.\n\nDie Wunderkerzen k\u00f6nnen an beiden Enden angez\u00fcndet werden.\n\nWie kannst du damit exakt 45 Minuten abmessen ?\n\nSchicke deine L\u00f6sung an Ines!'
+        ],
+        en: [
+            'The Magical Sparklers',
+            'You have two magical sparklers and a lighter.\n\nEach sparkler burns for exactly 60 minutes when lit at one end. However, they burn unevenly. For example, the first half might take 50 minutes to burn and the second half only 10 minutes.\n\nThe sparklers can be lit at either end.\n\nHow can you measure exactly 45 minutes using these sparklers?\n\nSend your answer to Ines!'
         ]
     },
 };

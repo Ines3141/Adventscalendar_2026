@@ -867,3 +867,76 @@ window.LUMI_STORIES[21] = {
         ]
     }
 };
+window.LUMI_STORIES[22] = {
+    image: 'images/story/day-22.png',
+
+    de: {
+        title: 'Ein weihnachtliches Dilemma',
+        steps: [
+            {
+                text: 'Die Schlange hatte ihnen tats\u00e4chlich weitergeholfen!'
+            },
+            {
+                text: 'Lumi und {name} waren fassungslos. Die Spur des letzten Sterns f\u00fchrte direkt zum Nordpol!'
+            },
+            {
+                text: 'Doch wie sollten sie blo\u00df dorthin gelangen?'
+            },
+            {
+                text: 'Sie folgten dem Weg, bis sie schlie\u00dflich einen kleinen Stand entdeckten, hinter dem eine seltsame gr\u00fcne Gestalt stand.'
+            },
+            {
+                speaker: 'creature',
+                text: 'Hohoho! Ich hasse Weihnachten! Wollt ihr mir helfen, dem Weihnachtsmann das Weihnachtsfest zu vermasseln? Ich habe hier magische Wunderkerzen, die euch direkt zum Nordpol bringen!',
+                audio: 'day-22-de-01.m4a'
+            },
+            {
+                text: 'Lumi schluckte. Sie wollte Weihnachten doch retten und nicht verhindern! Aber sie brauchten diese Wunderkerzen, um zum Nordpol zu gelangen.'
+            },
+            {
+                text: 'Was f\u00fcr ein Dilemma!'
+            },
+            {
+                text: 'Schlie\u00dflich beschlossen die beiden, die Wunderkerzen anzunehmen und sich am Nordpol heimlich davonzuschleichen.'
+            },
+            {
+                text: 'Doch es gab einen Haken: Die magische Reise zum Nordpol musste exakt 45 Minuten dauern \u2026'
+            }
+        ]
+    },
+
+    en: {
+        title: 'A Christmas Dilemma',
+        steps: [
+            {
+                text: 'The serpent had actually helped them!'
+            },
+            {
+                text: 'Lumi and {name} were astonished. The trail of the final star led straight to the North Pole!'
+            },
+            {
+                text: 'But how on earth were they supposed to get there?'
+            },
+            {
+                text: 'They followed the road until they discovered a little stall with a strange green creature standing behind it.'
+            },
+            {
+                speaker: 'creature',
+                text: "Ho ho ho! I hate Christmas! Would you like to help me ruin Santa's Christmas plans? I've got some magical sparklers here that will take you straight to the North Pole!",
+                audio: 'day-22-en-01.m4a'
+            },
+            {
+                text: 'Lumi swallowed nervously. She wanted to save Christmas, not ruin it! But they needed those sparklers to reach the North Pole.'
+            },
+            {
+                text: 'What a dilemma!'
+            },
+            {
+                text: 'Eventually, they decided to accept the sparklers and secretly sneak away once they reached the North Pole.'
+            },
+            {
+                text: 'But there was a catch: the magical journey to the North Pole had to last exactly 45 minutes \u2026'
+            }
+        ]
+    }
+};
