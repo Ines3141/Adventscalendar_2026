@@ -739,3 +739,61 @@ window.LUMI_STORIES[19] = {
         ]
     }
 };
+window.LUMI_STORIES[20] = {
+    de: {
+        title: 'Eine eisige \u00dcberraschung',
+        image: 'images/story/day-20.png',
+        steps: [
+            {
+                text: 'Die riesige Schlange hatte Lumi und {name} tats\u00e4chlich passieren lassen.'
+            },
+            {
+                text: 'Nun standen die beiden mitten im Herzen des Tempels.'
+            },
+            {
+                text: 'Lumi zitterte am ganzen K\u00f6rper. Die Temperatur war pl\u00f6tzlich drastisch gesunken.'
+            },
+            {
+                speaker: 'lumi',
+                text: 'Was ist denn hier los? Warum liegt hier Schnee im Inneren des Tempels???'
+            },
+            {
+                text: 'Am anderen Ende des Raumes war ein schwaches Leuchten zu erkennen.'
+            },
+            {
+                text: 'Vorsichtig wollten sich die beiden auf den Weg dorthin machen.'
+            },
+            {
+                text: 'Doch pl\u00f6tzlich versperrte ihnen eine ganze Horde Schneem\u00e4nner den Weg!'
+            }
+        ]
+    },
+    en: {
+        title: 'An Icy Surprise',
+        image: 'images/story/day-20.png',
+        steps: [
+            {
+                text: 'The enormous serpent had indeed let Lumi and {name} pass.'
+            },
+            {
+                text: 'Now the two of them stood in the very heart of the temple.'
+            },
+            {
+                text: 'Lumi was shivering all over. The temperature had suddenly dropped dramatically.'
+            },
+            {
+                speaker: 'lumi',
+                text: "What's going on here? Why is there snow inside the temple???"
+            },
+            {
+                text: 'A faint glow could be seen at the far end of the chamber.'
+            },
+            {
+                text: 'The two cautiously started making their way towards it.'
+            },
+            {
+                text: 'But suddenly, a whole horde of snowmen blocked their path!'
+            }
+        ]
+    }
+};
