@@ -1,33 +1,153 @@
-.finale-challenge {
-    padding: 2rem;
+/* Day 24 only: winter night, snow and cinematic finale */
+.riddle-view .modal-card.finale-challenge {
+    display: block;
+    box-sizing: border-box;
     max-width: 760px;
     margin: auto;
-    color: #29251e
+    padding: clamp(22px,5vw,42px);
+    overflow: auto;
+    text-align: left;
+    background: radial-gradient(ellipse at top,#233b57,#101d32 55%,#080f20);
+    color: #f5f0e6;
+    border: 1px solid #a58b55;
+    border-radius: 18px;
+    font-size: 1rem;
+    line-height: 1.65;
+    isolation: isolate;
 }
 
-    .finale-challenge table {
-        width: 100%;
-        border-collapse: collapse;
-        margin: 1rem 0
+.finale-challenge::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='260' viewBox='0 0 220 260'%3E%3Cg stroke='%23d9edff' stroke-width='1' fill='none' opacity='.25'%3E%3Cpath d='M25 12v20M16 17l18 10M16 27l18-10M25 12l-3 4m3-4 3 4M25 32l-3-4m3 4 3-4M180 100v16m-7-12 14 8m-14 0 14-8M90 210v22m-10-16 20 10m-20 0 20-10'/%3E%3C/g%3E%3Cg fill='%23fff' opacity='.28'%3E%3Ccircle cx='65' cy='85' r='1.5'/%3E%3Ccircle cx='145' cy='45' r='1'/%3E%3Ccircle cx='30' cy='160' r='2'/%3E%3Ccircle cx='190' cy='235' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+    animation: finale-snow 25s linear infinite;
+}
+
+@keyframes finale-snow {
+    to {
+        background-position: 0 260px;
+    }
+}
+
+.finale-challenge h2, .finale-challenge h3 {
+    color: #f1d28c;
+    text-align: center;
+    line-height: 1.3;
+    margin: 24px 0 16px;
+}
+
+.finale-challenge h2 {
+    font-size: clamp(1.55rem,4vw,2.2rem);
+}
+
+.finale-challenge h3 {
+    font-size: 1.25rem;
+}
+
+.finale-challenge p, .finale-challenge td, .finale-challenge label {
+    color: #f5f0e6;
+    line-height: 1.65;
+}
+
+.finale-challenge p {
+    margin: 16px 0;
+}
+
+.finale-challenge table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #c9a96b66;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 24px 0;
+    background: #0b1528cc;
+}
+
+.finale-challenge td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #ffffff18;
+}
+
+.finale-challenge tr:nth-child(even) {
+    background: #ffffff09;
+}
+
+.finale-challenge tr:last-child td {
+    border-bottom: 0;
+}
+
+.finale-challenge td:first-child {
+    width: 43%;
+    font-weight: 600;
+    color: #e8c783;
+}
+
+.finale-challenge td:last-child {
+    font-style: italic;
+}
+
+.finale-challenge #back-to-story, .finale-challenge .close {
+    background: #172a42;
+    color: #f5e3b7;
+    border: 1px solid #a58b55;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.finale-challenge #back-to-story {
+    margin-right: 38px;
+}
+
+.finale-challenge form {
+    display: grid;
+    gap: 12px;
+    margin-top: 28px;
+    padding: 22px;
+    background: #080f20d9;
+    border: 1px solid #bca46b;
+    border-radius: 14px;
+    text-align: center;
+}
+
+    .finale-challenge form label {
+        color: #f1d28c;
+        font-weight: 600;
+        font-size: 1.15rem;
     }
 
-    .finale-challenge td {
-        padding: .5rem;
-        border-bottom: 1px solid #bca46b55
-    }
+.finale-challenge #finale-code {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    background: #15263d;
+    color: #fff;
+    border: 1px solid #a58b55;
+    border-radius: 8px;
+    font-size: 16px;
+    text-align: center;
+}
 
-    .finale-challenge form {
-        display: grid;
-        gap: .7rem;
-        margin-top: 2rem
-    }
+.finale-challenge form button {
+    background: linear-gradient(135deg,#f0d99c,#c7a253);
+    color: #241b10;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
 
-    .finale-challenge input {
-        padding: .8rem;
-        color: #222;
-        background: #fff;
-        border-radius: .4rem
-    }
+.finale-challenge #finale-status {
+    color: #ffd0bd;
+    overflow-wrap: anywhere;
+    margin: 0;
+}
 
 #finale-screen {
     position: fixed;
@@ -38,11 +158,11 @@
     display: flex;
     flex-direction: column;
     text-align: center;
-    overflow: hidden
+    overflow: hidden;
 }
 
 #lumi-star-overlay {
-    z-index: 10000
+    z-index: 10000;
 }
 
 .finale-stage {
@@ -55,21 +175,21 @@
     gap: 1rem;
     padding: clamp(16px,5vw,60px);
     overflow: hidden;
-    position: relative
+    position: relative;
 }
 
     .finale-stage h1 {
-        font-size: clamp(2rem,6vw,4rem)
+        font-size: clamp(2rem,6vw,4rem);
     }
 
     .finale-stage p {
         font-size: clamp(1rem,3vw,1.5rem);
         max-width: 750px;
-        white-space: pre-wrap
+        white-space: pre-wrap;
     }
 
     .finale-stage h2 {
-        font-size: 2.5rem
+        font-size: 2.5rem;
     }
 
 #finale-screen nav {
@@ -78,7 +198,7 @@
     flex-wrap: wrap;
     gap: .5rem;
     padding: 1rem;
-    background: #080b13
+    background: #080b13;
 }
 
 #finale-screen button {
@@ -86,36 +206,13 @@
     color: #f5d891;
     border: 1px solid #ad925c;
     border-radius: .4rem;
-    padding: .6rem
-}
-
-.finale-slides img {
-    width: 100%;
-    height: 85%;
-    object-fit: contain;
-    animation: finale-in 3s ease both;
-    animation-play-state: var(--play,running)
-}
-
-@keyframes finale-in {
-    0% {
-        opacity: 0;
-        transform: scale(.98)
-    }
-
-    20%,85% {
-        opacity: 1
-    }
-
-    100% {
-        opacity: .8;
-        transform: scale(1.025)
-    }
+    padding: .6rem;
+    cursor: pointer;
 }
 
 .crawl-stage {
     perspective: 450px;
-    display: block
+    display: block;
 }
 
 .finale-crawl {
@@ -126,253 +223,145 @@
     max-width: 750px;
     margin: auto;
     animation: finale-crawl linear both;
-    animation-play-state: var(--play,running)
+    animation-play-state: var(--play,running);
 }
 
 @keyframes finale-crawl {
     from {
-        transform: rotateX(18deg) translateY(70vh)
+        transform: rotateX(18deg) translateY(70vh);
     }
 
     to {
-        transform: rotateX(18deg) translateY(-110%)
+        transform: rotateX(18deg) translateY(-110%);
     }
+}
+
+.finale-slides {
+    display: grid;
+    grid-template-columns: minmax(0,1.65fr) minmax(0,1fr);
+    gap: 18px;
+    padding: clamp(10px,2vw,24px);
+    align-items: stretch;
+}
+
+.finale-gallery {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.finale-picture {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #080e1a;
+    animation: finale-dissolve .65s ease both;
+    animation-play-state: var(--play,running);
+}
+
+    .finale-picture img {
+        width: 100%;
+        height: 85%;
+        min-height: 0;
+        object-fit: contain;
+        animation: finale-zoom 3.1s linear both;
+        animation-play-state: var(--play,running);
+    }
+
+    .finale-picture p {
+        font-size: clamp(.85rem,2vw,1.2rem);
+        margin: 8px 0;
+    }
+
+@keyframes finale-dissolve {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes finale-zoom {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.035);
+    }
+}
+
+.finale-credit-panel {
+    position: relative;
+    overflow: hidden;
+    min-height: 0;
+    mask-image: linear-gradient(transparent,#000 8%,#000 92%,transparent);
 }
 
 .finale-credits {
-    width: min(100%,650px);
+    width: 100%;
     animation: finale-roll linear both;
-    animation-play-state: var(--play,running)
+    animation-play-state: var(--play,running);
 }
 
     .finale-credits p {
-        margin: 0 0 1.6rem
+        margin: 0 0 1.2rem;
+        font-size: clamp(.95rem,2vw,1.3rem);
+        line-height: 1.4;
     }
 
     .finale-credits small {
-        color: #ddd
+        color: #e0e5ee;
+        font-size: clamp(.8rem,1.5vw,1rem);
     }
 
 @keyframes finale-roll {
     from {
-        transform: translateY(75vh)
+        transform: translateY(50vh);
     }
 
     to {
-        transform: translateY(-110%)
+        transform: translateY(-105%);
+    }
+}
+
+@media(max-width:650px) and (orientation:portrait) {
+    .riddle-view .modal-card.finale-challenge {
+        border-radius: 0;
+        padding: 22px 16px;
+        max-width: none;
+    }
+
+    .finale-challenge td {
+        padding: 9px;
+        font-size: .95rem;
+    }
+
+    .finale-slides {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(0,1.1fr) minmax(0,1fr);
+        gap: 4px;
     }
 }
 
 @media(prefers-reduced-motion:reduce) {
-    .finale-slides img {
-        animation: none
+    .finale-challenge::before, .finale-picture, .finale-picture img {
+        animation: none;
     }
 
     .finale-crawl, .finale-credits {
         animation: none;
         max-height: 100%;
-        overflow: auto
+        overflow: auto;
     }
 
-    .finale-stage {
-        overflow: auto
+    .finale-stage:not(.finale-slides) {
+        overflow: auto;
     }
 }
-
-.riddle-view .finale-challenge {
-    background: #f5f0e5;
-    color: #29251e;
-    padding: clamp(16px,4vw,32px);
-    overflow-y: auto;
-    text-align: left
-}
-
-.finale-challenge h2, .finale-challenge h3, .finale-challenge p, .finale-challenge td, .finale-challenge label {
-    color: #29251e
-}
-
-.finale-challenge h2, .finale-challenge h3 {
-    text-align: center
-}
-
-.finale-challenge td {
-    border-bottom: 1px solid #c9bda6
-}
-
-    .finale-challenge td:first-child {
-        font-weight: 600
-    }
-
-.finale-challenge #back-to-story {
-    background: #fffaf0;
-    color: #29251e;
-    border: 1px solid #b8a47e;
-    border-radius: 8px;
-    padding: 8px 14px;
-    margin-bottom: 12px;
-    cursor: pointer
-}
-
-.finale-challenge #finale-code {
-    width: 100%;
-    box-sizing: border-box
-}
-
-.finale-challenge .gold-button {
-    color: #29251e;
-    background: #e5c77e
-}
-
-.finale-challenge #finale-status {
-    color: #842b20
-}
-
-/* Day 24 – festive final challenge */
-
-.riddle-view .finale-challenge {
-    max-width: 760px;
-    margin: auto;
-    padding: clamp(18px, 4vw, 36px);
-    color: #443c30;
-    background: #f5f0e5;
-    font-size: 1rem;
-    line-height: 1.65;
-}
-
-.finale-challenge h2 {
-    color: #594329;
-    font-size: clamp(1.5rem, 4vw, 2.1rem);
-    line-height: 1.3;
-    margin: 20px 0;
-}
-
-    .finale-challenge h2::before {
-        content: "\2726  \2727  \2726";
-        display: block;
-        color: #ad873b;
-        font-size: 1.4rem;
-        letter-spacing: 8px;
-        margin-bottom: 12px;
-    }
-
-.finale-challenge h3 {
-    color: #315a45;
-    font-size: 1.2rem;
-    margin: 24px 0 16px;
-}
-
-.finale-challenge p {
-    color: #443c30;
-    line-height: 1.65;
-    margin: 16px 0;
-}
-
-.finale-challenge table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    border: 1px solid #d8c9ab;
-    border-radius: 12px;
-    overflow: hidden;
-    margin: 24px 0;
-}
-
-.finale-challenge td {
-    padding: 11px 14px;
-    border-bottom: 1px solid #ded3bd;
-}
-
-.finale-challenge tr:nth-child(odd) {
-    background: #fffbf2;
-}
-
-.finale-challenge tr:nth-child(even) {
-    background: #eee7d7;
-}
-
-.finale-challenge tr:last-child td {
-    border-bottom: none;
-}
-
-.finale-challenge td:first-child {
-    width: 43%;
-    color: #594329;
-    font-weight: 600;
-}
-
-.finale-challenge td:last-child {
-    color: #315a45;
-    font-style: italic;
-    font-size: 1.05rem;
-}
-
-/* Personal password section */
-
-.finale-challenge form {
-    background: linear-gradient( 145deg, #203c34, #10251f );
-    border: 1px solid #bca46b;
-    border-radius: 16px;
-    padding: clamp(18px, 4vw, 30px);
-    margin-top: 32px;
-    gap: 14px;
-    text-align: center;
-    box-shadow: 0 6px 20px #00000015;
-}
-
-    .finale-challenge form::before {
-        content: "\2726  \2727  \2726";
-        color: #eac477;
-        font-size: 1.8rem;
-        letter-spacing: 8px;
-    }
-
-    .finale-challenge form label {
-        color: #f0dba6;
-        font-size: 1.15rem;
-        font-weight: 600;
-    }
-
-.finale-challenge #finale-code {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #a99462;
-    border-radius: 8px;
-    background: #ffffff;
-    color: #29251e;
-    font-size: 16px;
-    text-align: center;
-    box-sizing: border-box;
-}
-
-.finale-challenge form button {
-    background: linear-gradient( 135deg, #f0d99c, #c7a253 );
-    color: #302719;
-    border: 1px solid #bca46b;
-    border-radius: 8px;
-    padding: 14px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: filter .2s ease;
-}
-
-    .finale-challenge form button:hover {
-        filter: brightness(1.1);
-    }
-
-.finale-challenge #finale-status {
-    color: #ffd0bd;
-    overflow-wrap: anywhere;
-}
-
-@media (max-width: 480px) {
-    .finale-challenge td {
-        padding: 10px;
-        font-size: .95rem;
-    }
-
-        .finale-challenge td:last-child {
-            font-size: .95rem;
-        }
-}
-
