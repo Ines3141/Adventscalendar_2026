@@ -464,11 +464,11 @@ const RIDDLE_TEXT = {
     18: {
         en: [
             'The Secret of the Four Shapes',
-            'Each of the four shapes hides a secret and gives you a little clue.\n\nCan you discover what the four shapes represent?\n\nPlace all the following words in the correct spaces. Remember that a word can belong to several categories at the same time!\n\nHoney \u2013 Balloon \u2013 Chair \u2013 Cabbage \u2013 Tiger \u2013 Cheese \u2013 Carpet \u2013 Pasta \u2013 Kettle \u2013 Banana \u2013 Turkey\n\nSend your answer to Ines!'
+            'Each of the four shapes hides a secret and gives you a little clue.\n\nCan you discover what the four shapes represent?\n\nPlace all the following words in the correct spaces. Remember that a word can belong to several categories at the same time!\n\nHoney \u2013 Balloon \u2013 Chair \u2013 Cabbage \u2013 Tiger \u2013 Cheese \u2013 Carpet \u2013 Pasta \u2013 Kettle \u2013 Banana \u2013 Turkey\n\n There can be only one word in one section. Send your answer to Ines!'
         ],
         de: [
             'Das Geheimnis der vier Formen',
-            'Jede der vier Formen verbirgt ein Geheimnis und gibt dir einen kleinen Hinweis.\n\nFindest du heraus, wof\u00fcr die vier Formen stehen?\n\nOrdne alle folgenden W\u00f6rter den richtigen Feldern zu. Beachte dabei, dass ein Wort auch zu mehreren Kategorien gleichzeitig geh\u00f6ren kann!\n\nKabel \u2013 Nuss \u2013 Garten \u2013 Honig \u2013 Hammer \u2013 Gem\u00fcse \u2013 Banane \u2013 Tiger \u2013 Karotte \u2013 Kessel \u2013 Salat\n\nSchicke deine L\u00f6sung an Ines!'
+            'Jede der vier Formen verbirgt ein Geheimnis und gibt dir einen kleinen Hinweis.\n\nFindest du heraus, wof\u00fcr die vier Formen stehen?\n\nOrdne alle folgenden W\u00f6rter den richtigen Feldern zu. Beachte dabei, dass ein Wort auch zu mehreren Kategorien gleichzeitig geh\u00f6ren kann!\n\nKabel \u2013 Nuss \u2013 Garten \u2013 Honig \u2013 Hammer \u2013 Gem\u00fcse \u2013 Banane \u2013 Tiger \u2013 Karotte \u2013 Kessel \u2013 Salat\n\n Nur ein Wort per Fläche! Schicke deine L\u00f6sung an Ines!'
         ]
     },
     19: {
