@@ -506,7 +506,10 @@ RIDDLE_TEXT[20] = {
     de: ['Die geheimnisvollen Schneem\u00e4nner', 'Entschl\u00fcssle den dreistelligen Code der Schneem\u00e4nner und gib ihn in das Schloss ein.'],
     en: ['The Mysterious Snowmen', 'Decipher the snowmen\'s three-digit code and enter it into the lock.']
 };
-RIDDLE_TEXT[23] = { "de": ["Wer hat den Stern gesehen?", "Zw\u00f6lf B\u00e4ume, doch nur einer hat den Stern gesehen. Klicke auf die B\u00e4ume und h\u00f6re ihnen aufmerksam zu. Aber Vorsicht: Nicht alle sagen die Wahrheit!\n\nEin kleiner Hinweis: Weder der gr\u00f6\u00dfte noch der kleinste Baum hat den Stern gesehen.\n\nSchicke deine L\u00f6sung an Ines!"], "en": ["Who Saw the Star?", "Twelve trees, but only one has seen the star. Click on the trees and listen carefully. But beware: not all of them are telling the truth!\n\nA little hint: Neither the tallest nor the smallest tree has seen the star.\n\nSend your answer to Ines!"] };
+RIDDLE_TEXT[23] = {
+    "de": ["Wer hat den Stern gesehen?", "Zw\u00f6lf B\u00e4ume, doch nur einer hat den Stern gesehen. Klicke auf die B\u00e4ume und h\u00f6re ihnen aufmerksam zu. Aber Vorsicht: Nicht alle sagen die Wahrheit!\n\nEin kleiner Hinweis: Weder der gr\u00f6\u00dfte noch der kleinste Baum hat den Stern gesehen.\n\n Achte darauf, dass du die Untertitel aktivierst, da manche Laute verschluckt werden! Schicke deine L\u00f6sung an Ines!"],
+    "en": ["Who Saw the Star?", "Twelve trees, but only one has seen the star. Click on the trees and listen carefully. But beware: not all of them are telling the truth!\n\nA little hint: Neither the tallest nor the smallest tree has seen the star.\n\n Make sure to turn on the subtitles, as some sounds are swallowed. Send your answer to Ines!"]
+};
 function riddleCopy(day) { return RIDDLE_TEXT[day]?.[lang] || (lang === 'de' ? ['Dein Rätsel', 'Sieh dir das Rätsel genau an und finde die Lösung.'] : ['Your Riddle', 'Study the puzzle carefully and find the answer.']); }
 const backgroundMusic = new Audio(`${base}audio/intro-clarinet.mp3`);
 backgroundMusic.loop = true;
