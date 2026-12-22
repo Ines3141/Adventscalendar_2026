@@ -3,12 +3,12 @@
 window.LUMI_LEADERBOARD = [
     { name: "Me :)", stars: 42 },
     { name: "Estelle", stars: 33 },
-    { name: "Sonja", stars: 57 },
+    { name: "Sonja", stars: 58 },
     { name: "Marte", stars: 0 },
     { name: "Tauri", stars: 64.5 }, // Anette
     { name: "Cookie", stars: 56 }, // Juni
     { name: "Matt", stars: 33 }, 
-    { name: "Siwia", stars: 55 }, // Silvia 
+    { name: "Siwia", stars: 58 }, // Silvia 
     { name: "Linnpinn", stars: 54 }, // Linn
     { name: "Monimix29", stars: 0 }, // Ronja
     //{ name: "JK", stars: 0 }, // Jorgen
