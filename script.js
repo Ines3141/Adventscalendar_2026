@@ -507,8 +507,14 @@ RIDDLE_TEXT[20] = {
     en: ['The Mysterious Snowmen', 'Decipher the snowmen\'s three-digit code and enter it into the lock.']
 };
 RIDDLE_TEXT[23] = {
-    "de": ["Wer hat den Stern gesehen?", "Zw\u00f6lf B\u00e4ume, doch nur einer hat den Stern gesehen. Klicke auf die B\u00e4ume und h\u00f6re ihnen aufmerksam zu. Aber Vorsicht: Nicht alle sagen die Wahrheit!\n\nEin kleiner Hinweis: Weder der gr\u00f6\u00dfte noch der kleinste Baum hat den Stern gesehen.\n\n Achte darauf, dass du die Untertitel aktivierst, da manche Laute verschluckt werden! Schicke deine L\u00f6sung an Ines!"],
-    "en": ["Who Saw the Star?", "Twelve trees, but only one has seen the star. Click on the trees and listen carefully. But beware: not all of them are telling the truth!\n\nA little hint: Neither the tallest nor the smallest tree has seen the star.\n\n Make sure to turn on the subtitles, as some sounds are swallowed. Send your answer to Ines!"]
+    de: [
+        'Wer hat den Stern gesehen?',
+        'Zwölf Bäume, doch nur einer hat den Stern gesehen. Klicke auf die Bäume und höre ihnen aufmerksam zu.\n\nAber Vorsicht: Jeder Baum sagt entweder immer die Wahrheit oder lügt immer! Gesang zählt dabei nicht als Aussage.\n\nEin kleiner Hinweis: Weder der größte noch der kleinste Baum hat den Stern gesehen.\n\nAktiviere unbedingt die Untertitel, da manche Wörter in den Audioaufnahmen nicht deutlich zu hören sind.\n\nSchicke deine Lösung an Ines!'
+    ],
+    en: [
+        'Who Saw the Star?',
+        'Twelve trees, but only one has seen the star. Click on the trees and listen carefully.\n\nBut beware: Each tree either always tells the truth or always lies! Singing does not count as a statement.\n\nA little hint: Neither the tallest nor the smallest tree has seen the star.\n\nMake sure to activate the subtitles, as some words in the audio recordings are difficult to hear.\n\nSend your answer to Ines!'
+    ]
 };
 function riddleCopy(day) { return RIDDLE_TEXT[day]?.[lang] || (lang === 'de' ? ['Dein Rätsel', 'Sieh dir das Rätsel genau an und finde die Lösung.'] : ['Your Riddle', 'Study the puzzle carefully and find the answer.']); }
 const backgroundMusic = new Audio(`${base}audio/intro-clarinet.mp3`);
