@@ -15,7 +15,16 @@ window.LUMI_SNOWMAN = (() => {
         form.querySelectorAll('[data-wheel]').forEach(b => b.onclick = () => { const a = input.value.padEnd(3, '0').split(''), i = Number(b.dataset.wheel); a[i] = String((Number(a[i]) + Number(b.dataset.step) + 10) % 10); input.value = a.join(''); sync(); });
         form.onsubmit = event => {
             event.preventDefault();
-            if (code === '468' || code === '469') { form.querySelector('#snow-status').textContent = de ? 'Das Schloss bleibt verschlossen!' : 'The lock remains closed!'; return; }
+
+            const code = input.value.trim();
+
+            if (code !== '468' && code !== '469') {
+                form.querySelector('#snow-status').textContent =
+                    de ? 'Das Schloss bleibt verschlossen!'
+                        : 'The lock remains closed!';
+                return;
+            }
+
             if (document.querySelector('#snow-cinema')) return;
             const overlay = document.createElement('div');
             overlay.id = 'snow-cinema';
