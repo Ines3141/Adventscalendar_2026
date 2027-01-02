@@ -223,16 +223,11 @@ const tr = {
 const esc = (v) => v.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function countdownDays() {
-    if (!today) return 0;
-    const year = today.month === 11 ? today.year + 1 : today.year;
-    const target = Date.UTC(year, 11, 1);
-    const todayUtc = Date.UTC(today.year, today.month, today.day);
-    return Math.max(0, Math.round((target - todayUtc) / 86400000));
+    return 0;
 }
 
 function available(day) {
-    if (preview) return true;
-    return !!today && today.month === 11 && today.day >= day;
+    return day >= 1 && day <= 24;
 }
 
 
